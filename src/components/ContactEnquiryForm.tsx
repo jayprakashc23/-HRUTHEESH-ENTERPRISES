@@ -11,8 +11,9 @@ import {
   RotateCcw,
   Send,
 } from "lucide-react";
-import { BUSINESS } from "@/lib/business";
+import { BUSINESS, getWhatsAppUrl } from "@/lib/business";
 import { ENQUIRY_PRODUCT_OPTIONS } from "@/lib/catalog";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 interface EnquiryFormState {
   customerName: string;
@@ -214,10 +215,19 @@ export function ContactEnquiryForm() {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <a
-            href={buildMailtoHref(preparedEnquiry)}
-            className="inline-flex items-center gap-2 rounded-full bg-espresso px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-coffee"
+            href={getWhatsAppUrl(buildPlainTextSummary(preparedEnquiry))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-espresso px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-coffee active:translate-y-0 active:scale-[0.98]"
           >
-            <Mail className="h-4 w-4 text-caramel" aria-hidden="true" />
+            <WhatsAppIcon className="h-4 w-4 shrink-0 text-caramel" />
+            <span>Send via WhatsApp</span>
+          </a>
+          <a
+            href={buildMailtoHref(preparedEnquiry)}
+            className="inline-flex items-center gap-2 rounded-full border border-espresso/20 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-espresso transition-all duration-200 hover:-translate-y-0.5 hover:border-coffee hover:text-coffee active:translate-y-0 active:scale-[0.98]"
+          >
+            <Mail className="h-4 w-4 text-coffee" aria-hidden="true" />
             <span>Send via Email App</span>
           </a>
           <button
@@ -477,10 +487,13 @@ export function ContactEnquiryForm() {
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-espresso px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-coffee focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel"
+          className="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-espresso px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-coffee hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel active:translate-y-0 active:scale-[0.98]"
         >
           <span>Prepare Enquiry</span>
-          <Send className="h-3.5 w-3.5 text-caramel" aria-hidden="true" />
+          <Send
+            className="h-3.5 w-3.5 text-caramel transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </button>
 
         <p className="text-xs text-charcoal/70">

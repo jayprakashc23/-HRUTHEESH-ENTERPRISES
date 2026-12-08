@@ -1,7 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight, Droplets, ShieldCheck, Sparkles } from "lucide-react";
+import { WHATSAPP_MESSAGES, getWhatsAppUrl } from "@/lib/business";
 import type { HygieneVisualVariant, ProductItem } from "@/lib/catalog";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 function HygieneStudioPlate({
   variant,
@@ -63,10 +64,10 @@ function HygieneStudioPlate({
 }
 
 export function ProductCard({ product }: { product: ProductItem }) {
-  const enquiryHref = `/contact?product=${encodeURIComponent(product.name)}#enquiry-form`;
+  const enquiryHref = getWhatsAppUrl(WHATSAPP_MESSAGES.product(product.name));
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-espresso/10 bg-white shadow-[0_8px_30px_-18px_rgba(36,21,15,0.2)] transition-all duration-300 hover:-translate-y-1 hover:border-caramel/60 hover:shadow-[0_18px_40px_-18px_rgba(36,21,15,0.25)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-espresso/10 bg-white shadow-[0_8px_30px_-18px_rgba(36,21,15,0.2)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-caramel/65 hover:shadow-[0_22px_48px_-20px_rgba(36,21,15,0.28)]">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream">
         {product.image ? (
           <Image
@@ -74,7 +75,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
             alt={product.imageAlt}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
           />
         ) : (
           <HygieneStudioPlate
@@ -101,13 +102,19 @@ export function ProductCard({ product }: { product: ProductItem }) {
           <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-coffee">
             Commercial Supply
           </span>
-          <Link
+          <a
             href={enquiryHref}
-            className="inline-flex items-center gap-1.5 rounded-full bg-espresso px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:bg-coffee focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/btn inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-espresso px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-coffee hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel active:scale-[0.97]"
           >
+            <WhatsAppIcon className="h-3.5 w-3.5 shrink-0 text-caramel transition-transform duration-200 group-hover/btn:scale-110" />
             <span>Enquire Now</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-caramel" aria-hidden="true" />
-          </Link>
+            <ArrowUpRight
+              className="h-3.5 w-3.5 text-caramel transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
         </div>
       </div>
     </article>

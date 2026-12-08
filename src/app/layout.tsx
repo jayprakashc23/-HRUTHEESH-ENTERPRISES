@@ -3,7 +3,9 @@ import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import { BUSINESS } from "@/lib/business";
+import { getCompanyLogoPath } from "@/lib/logo";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -44,12 +46,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const logoSrc = getCompanyLogoPath();
+
   return (
     <html lang="en" className={`${playfair.variable} ${jakarta.variable}`}>
       <body className="flex min-h-screen flex-col bg-white text-charcoal antialiased">
-        <Navbar />
+        <Navbar logoSrc={logoSrc} />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer logoSrc={logoSrc} />
+        <FloatingWhatsAppButton />
       </body>
     </html>
   );

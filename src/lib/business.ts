@@ -10,7 +10,7 @@ export const BUSINESS = {
   businessType: "Sole Proprietorship",
   natureOfBusiness: "Manufacturing and Trading",
   proprietor: "SK Muneere Gowda",
-  employees: 4,
+  employees: 6,
   gstin: "29DPWPM8802N1ZQ",
   email: "hrutheesh.enterprises@gmail.com",
   phones: [
@@ -33,18 +33,38 @@ export const BUSINESS = {
   },
   logoPath: "/images/logo.png",
   /**
-   * Optional WhatsApp number — intentionally inactive until the proprietor
-   * confirms the official WhatsApp number via NEXT_PUBLIC_WHATSAPP_NUMBER.
+   * Official HRUTHEESH ENTERPRISES WhatsApp enquiry number (+91 9902268084).
    */
-  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
+  whatsappNumber:
+    (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919902268084").replace(
+      /\D/g,
+      ""
+    ) || "919902268084",
 } as const;
 
-export function getWhatsAppUrl(prefilledMessage?: string): string | null {
-  if (!BUSINESS.whatsappNumber) return null;
-  const query = prefilledMessage
-    ? `?text=${encodeURIComponent(prefilledMessage)}`
-    : "";
-  return `https://wa.me/${BUSINESS.whatsappNumber}${query}`;
+export const WHATSAPP_MESSAGES = {
+  general:
+    "Hello Hrutheesh Enterprises, I would like to enquire about your coffee, tea, vending machines, and commercial hygiene supplies.",
+  quote:
+    "Hello Hrutheesh Enterprises, I would like to request a quote for my business requirements.",
+  hero:
+    "Hello Hrutheesh Enterprises, I visited your website and would like to enquire about your coffee, tea, vending machine, and commercial supply solutions.",
+  vending:
+    "Hello Hrutheesh Enterprises, I would like to enquire about your commercial tea, coffee, and filter coffee vending machines.",
+  bulk:
+    "Hello Hrutheesh Enterprises, I would like to request a quote for bulk beverage, vending machine, or commercial hygiene supply.",
+  category: (categoryTitle: string) =>
+    `Hello Hrutheesh Enterprises, I would like to enquire about your ${categoryTitle}. Please share product details and commercial pricing.`,
+  product: (productName: string) =>
+    `Hello Hrutheesh Enterprises, I am interested in ${productName}. Please share details and commercial pricing.`,
+  industry: (sectorName: string) =>
+    `Hello Hrutheesh Enterprises, I would like to enquire about beverage, vending, and hygiene supply solutions for ${sectorName}.`,
+} as const;
+
+export function getWhatsAppUrl(prefilledMessage?: string): string {
+  const base = `https://wa.me/${BUSINESS.whatsappNumber}`;
+  if (!prefilledMessage) return base;
+  return `${base}?text=${encodeURIComponent(prefilledMessage)}`;
 }
 
 export const NAV_LINKS = [

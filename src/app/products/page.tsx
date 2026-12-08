@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WHATSAPP_MESSAGES } from "@/lib/business";
 import { PageHero } from "@/components/PageHero";
 import { ProductCatalogClient } from "@/components/ProductCatalogClient";
 import { EnquiryCtaBanner } from "@/components/EnquiryCtaBanner";
@@ -26,6 +27,7 @@ export default function ProductsPage() {
         headline="Need a Custom Mix of Beverages, Machines & Supplies?"
         description="Contact our Bengaluru office to discuss your product quantities and commercial supply requirements."
         buttonLabel="Request a Quote"
+        whatsappMessage={WHATSAPP_MESSAGES.bulk}
       />
     </>
   );

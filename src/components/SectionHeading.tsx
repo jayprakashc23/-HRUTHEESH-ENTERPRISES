@@ -19,16 +19,16 @@ export function SectionHeading({
   return (
     <div className={isCentered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       <div
-        className={`mb-3.5 inline-flex items-center gap-2.5 ${
+        className={`mb-3.5 inline-flex items-center gap-3 ${
           isCentered ? "justify-center" : ""
         }`}
       >
         <span
           aria-hidden="true"
-          className={`h-[1.5px] w-7 ${isDark ? "bg-caramel" : "bg-caramel"}`}
+          className="h-[1.5px] w-8 bg-gradient-to-r from-caramel to-caramel/35"
         />
         <span
-          className={`text-xs font-semibold uppercase tracking-[0.22em] ${
+          className={`text-[11px] font-semibold uppercase tracking-[0.24em] ${
             isDark ? "text-caramel" : "text-coffee"
           }`}
         >
@@ -36,7 +36,7 @@ export function SectionHeading({
         </span>
       </div>
       <h2
-        className={`font-serif text-3xl font-semibold leading-[1.18] sm:text-4xl lg:text-[2.625rem] ${
+        className={`text-balance font-serif text-3xl font-semibold leading-[1.15] tracking-[-0.02em] sm:text-4xl lg:text-[2.7rem] ${
           isDark ? "text-white" : "text-espresso"
         }`}
       >
@@ -44,7 +44,7 @@ export function SectionHeading({
       </h2>
       {description && (
         <p
-          className={`mt-4 text-base leading-relaxed sm:text-[17px] ${
+          className={`mt-4 text-[15.5px] leading-[1.7] sm:text-[17px] ${
             isDark ? "text-cream/80" : "text-charcoal/80"
           }`}
         >

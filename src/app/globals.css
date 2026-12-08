@@ -17,6 +17,7 @@
     scroll-behavior: smooth;
     background-color: #F7F3EA;
     color: #252525;
+    overflow-x: clip;
   }
 
   body {
@@ -25,7 +26,7 @@
     color: #252525;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1,
@@ -46,28 +47,111 @@
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translate3d(0, 18px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
+@keyframes headerEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroSlowZoom {
+  0% {
+    transform: scale(1.06);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes ambientGlow {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes whatsappPulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.36);
+  }
+}
+
+.animate-header-enter {
+  animation: headerEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-zoom {
+  animation: heroSlowZoom 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ambient-glow {
+  animation: ambientGlow 14s ease-in-out infinite;
+}
+
+.animate-whatsapp-pulse {
+  animation: whatsappPulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 .animate-fade-up {
-  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-up-delay-1 {
-  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
 }
 
 .animate-fade-up-delay-2 {
-  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
 }
 
 .animate-fade-up-delay-3 {
-  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.animate-fade-up-delay-4 {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Editorial hairline divider utility */

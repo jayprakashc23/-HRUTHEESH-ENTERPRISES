@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Coffee } from "lucide-react";
+import { WHATSAPP_MESSAGES, getWhatsAppUrl } from "@/lib/business";
 import { VENDING_SOLUTIONS } from "@/lib/catalog";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { EnquiryCtaBanner } from "@/components/EnquiryCtaBanner";
 import { Reveal } from "@/components/Reveal";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { ParallaxLayer } from "@/components/ParallaxLayer";
 
 export const metadata: Metadata = {
   title: "Vending Solutions",
@@ -47,9 +50,9 @@ export default function VendingSolutionsPage() {
         <div className="mx-auto max-w-7xl space-y-24 px-4 sm:px-6 lg:px-8">
           {VENDING_SOLUTIONS.map((machine, idx) => {
             const isReversed = idx % 2 === 1;
-            const enquiryHref = `/contact?product=${encodeURIComponent(
-              machine.name
-            )}#enquiry-form`;
+            const enquiryHref = getWhatsAppUrl(
+              WHATSAPP_MESSAGES.product(machine.name)
+            );
 
             return (
               <Reveal key={machine.id}>
@@ -60,14 +63,20 @@ export default function VendingSolutionsPage() {
                       isReversed ? "lg:order-2" : "lg:order-1"
                     }`}
                   >
-                    <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl border border-espresso/12 bg-cream shadow-[0_24px_60px_-28px_rgba(36,21,15,0.28)]">
-                      <Image
-                        src={machine.image}
-                        alt={machine.imageAlt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
+                    <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl border border-espresso/12 bg-cream shadow-[0_24px_60px_-28px_rgba(36,21,15,0.28)] transition-shadow duration-300 hover:shadow-[0_28px_64px_-24px_rgba(36,21,15,0.34)]">
+                      <ParallaxLayer
+                        mode="media"
+                        intensity={12}
+                        className="relative -top-4 h-[calc(100%+2rem)] w-full"
+                      >
+                        <Image
+                          src={machine.image}
+                          alt={machine.imageAlt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                        />
+                      </ParallaxLayer>
                     </div>
                   </div>
 
@@ -125,13 +134,19 @@ export default function VendingSolutionsPage() {
                     </div>
 
                     <div className="mt-8 flex flex-wrap items-center gap-4">
-                      <Link
+                      <a
                         href={enquiryHref}
-                        className="inline-flex items-center gap-2 rounded-full bg-espresso px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-coffee"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-2 rounded-full bg-espresso px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-coffee hover:shadow-md active:translate-y-0 active:scale-[0.98]"
                       >
+                        <WhatsAppIcon className="h-4 w-4 shrink-0 text-caramel transition-transform duration-200 group-hover:scale-110" />
                         <span>Enquire About {machine.name}</span>
-                        <ArrowUpRight className="h-4 w-4 text-caramel" aria-hidden="true" />
-                      </Link>
+                        <ArrowUpRight
+                          className="h-4 w-4 text-caramel transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </a>
                     </div>
                   </div>
                 </article>
@@ -144,16 +159,18 @@ export default function VendingSolutionsPage() {
       {/* Beverage Pairing Overview */}
       <section className="border-t border-espresso/10 bg-cream py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Complete Counter Supply"
-            title="Pair Your Machine With Our Beverage Portfolio"
-            description="Coordinate your commercial dispensing machine together with our coffee powders, tea blends, and premix options for straightforward replenishment."
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="Complete Counter Supply"
+              title="Pair Your Machine With Our Beverage Portfolio"
+              description="Coordinate your commercial dispensing machine together with our coffee powders, tea blends, and premix options for straightforward replenishment."
+            />
+          </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
             {CONSUMABLE_PAIRINGS.map((group, idx) => (
-              <Reveal key={group.title} delayMs={idx * 70}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-espresso/10 bg-white p-7">
+              <Reveal key={group.title} delayMs={idx * 80}>
+                <div className="flex h-full flex-col justify-between rounded-2xl border border-espresso/10 bg-white p-7 transition-colors duration-300 hover:border-caramel/55">
                   <div>
                     <h3 className="font-serif text-xl font-semibold text-espresso">
                       {group.title}
@@ -176,10 +193,13 @@ export default function VendingSolutionsPage() {
 
                   <Link
                     href={group.href}
-                    className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-coffee transition-colors hover:text-espresso"
+                    className="group mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-coffee transition-colors hover:text-espresso"
                   >
                     <span>View Products</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-caramel" aria-hidden="true" />
+                    <ArrowRight
+                      className="h-3.5 w-3.5 text-caramel transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </div>
               </Reveal>
@@ -193,6 +213,7 @@ export default function VendingSolutionsPage() {
         headline="Discuss Vending & Filter Coffee Machines With Our Team."
         description="Tell us about your workplace or hospitality counter so we can share suitable tea vending, coffee vending, or filter coffee machine options."
         buttonLabel="Enquire Now"
+        whatsappMessage={WHATSAPP_MESSAGES.vending}
       />
     </>
   );

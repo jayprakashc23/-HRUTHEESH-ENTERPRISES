@@ -18,12 +18,12 @@ export function PageHero({
     <section className="relative overflow-hidden bg-espresso py-16 sm:py-20 lg:py-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(213,166,107,0.16),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(111,64,40,0.28),transparent_60%)]"
+        className="animate-ambient-glow pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(213,166,107,0.16),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(111,64,40,0.28),transparent_60%)]"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav
           aria-label="Breadcrumb"
-          className="mb-6 flex items-center gap-2 text-xs font-medium tracking-wider text-cream/65"
+          className="animate-fade-up mb-6 flex items-center gap-2 text-xs font-medium tracking-wider text-cream/65"
         >
           <Link href="/" className="transition-colors hover:text-caramel">
             Home
@@ -33,16 +33,16 @@ export function PageHero({
         </nav>
 
         <div className="max-w-3xl">
-          <div className="mb-3.5 inline-flex items-center gap-2.5">
+          <div className="animate-fade-up mb-3.5 inline-flex items-center gap-2.5">
             <span aria-hidden="true" className="h-[1.5px] w-7 bg-caramel" />
             <span className="text-xs font-semibold uppercase tracking-[0.22em] text-caramel">
               {eyebrow}
             </span>
           </div>
-          <h1 className="font-serif text-4xl font-semibold leading-[1.12] text-white sm:text-5xl lg:text-[3.35rem]">
+          <h1 className="animate-fade-up-delay-1 font-serif text-4xl font-semibold leading-[1.12] text-white sm:text-5xl lg:text-[3.35rem]">
             {title}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-cream/80 sm:text-lg">
+          <p className="animate-fade-up-delay-2 mt-5 max-w-2xl text-base leading-relaxed text-cream/80 sm:text-lg">
             {description}
           </p>
         </div>

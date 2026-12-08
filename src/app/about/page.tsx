@@ -11,12 +11,14 @@ import {
   UserCheck,
   Users,
 } from "lucide-react";
-import { BUSINESS } from "@/lib/business";
+import { BUSINESS, WHATSAPP_MESSAGES } from "@/lib/business";
 import { PRODUCT_CATEGORIES } from "@/lib/catalog";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { EnquiryCtaBanner } from "@/components/EnquiryCtaBanner";
 import { Reveal } from "@/components/Reveal";
+import { CountUpStat } from "@/components/CountUpStat";
+import { ParallaxLayer } from "@/components/ParallaxLayer";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -34,6 +36,7 @@ const COMPANY_FACTS = [
     icon: Calendar,
     label: "Year Established",
     value: String(BUSINESS.establishedYear),
+    countUp: { value: BUSINESS.establishedYear, from: 2000, suffix: "" },
   },
   {
     icon: UserCheck,
@@ -54,6 +57,7 @@ const COMPANY_FACTS = [
     icon: Users,
     label: "Team Size",
     value: `${BUSINESS.employees} Employees`,
+    countUp: { value: BUSINESS.employees, from: 1, suffix: " Employees" },
   },
   {
     icon: FileText,
@@ -116,16 +120,22 @@ export default function AboutPage() {
               </div>
             </Reveal>
 
-            <Reveal delayMs={100} className="lg:col-span-6">
+            <Reveal variant="scale" delayMs={100} className="lg:col-span-6">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-12">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-espresso/10 bg-cream sm:col-span-12">
-                  <Image
-                    src="/images/photos/about-coffee-craft.jpg"
-                    alt="Filter coffee powder, roasted whole coffee beans, and loose-leaf Assam tea in stoneware bowls"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
+                  <ParallaxLayer
+                    mode="media"
+                    intensity={12}
+                    className="relative -top-4 h-[calc(100%+2rem)] w-full"
+                  >
+                    <Image
+                      src="/images/photos/about-coffee-craft.jpg"
+                      alt="Filter coffee powder, roasted whole coffee beans, and loose-leaf Assam tea in stoneware bowls"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </ParallaxLayer>
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-espresso/10 bg-cream sm:col-span-7">
                   <Image
@@ -159,17 +169,19 @@ export default function AboutPage() {
       {/* Structured Corporate Fact Sheet */}
       <section className="border-y border-espresso/10 bg-cream py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Business Details"
-            title="Verified Company Profile"
-            description="Key registration, ownership, and operational details of HRUTHEESH ENTERPRISES."
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="Business Details"
+              title="Verified Company Profile"
+              description="Key registration, ownership, and operational details of HRUTHEESH ENTERPRISES."
+            />
+          </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {COMPANY_FACTS.map((fact, idx) => {
               const Icon = fact.icon;
               return (
-                <Reveal key={fact.label} delayMs={idx * 45}>
+                <Reveal key={fact.label} delayMs={idx * 55}>
                   <div className="flex h-full flex-col rounded-2xl border border-espresso/10 bg-white p-6">
                     <div className="flex items-center gap-2.5 text-coffee">
                       <Icon className="h-4 w-4 text-caramel" aria-hidden="true" />
@@ -184,7 +196,16 @@ export default function AboutPage() {
                           : "font-serif text-lg"
                       }`}
                     >
-                      {fact.value}
+                      {"countUp" in fact && fact.countUp ? (
+                        <CountUpStat
+                          value={fact.countUp.value}
+                          from={fact.countUp.from}
+                          suffix={fact.countUp.suffix}
+                          durationMs={900}
+                        />
+                      ) : (
+                        fact.value
+                      )}
                     </p>
                   </div>
                 </Reveal>
@@ -210,10 +231,13 @@ export default function AboutPage() {
               </div>
               <Link
                 href="/contact"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-espresso px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-coffee"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-espresso px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-coffee active:translate-y-0 active:scale-[0.98]"
               >
                 <span>View on Map</span>
-                <ArrowRight className="h-3.5 w-3.5 text-caramel" aria-hidden="true" />
+                <ArrowRight
+                  className="h-3.5 w-3.5 text-caramel transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </Reveal>
@@ -223,27 +247,32 @@ export default function AboutPage() {
       {/* Product Categories Overview */}
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading
-              eyebrow="What We Supply"
-              title="Our Core Product Categories"
-              description="Explore the seven product lines we manufacture and trade for everyday commercial and hospitality operations."
-            />
-            <Link
-              href="/products"
-              className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-coffee transition-colors hover:text-espresso"
-            >
-              <span>Browse All Products</span>
-              <ArrowRight className="h-4 w-4 text-caramel" aria-hidden="true" />
-            </Link>
-          </div>
+          <Reveal>
+            <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+              <SectionHeading
+                eyebrow="What We Supply"
+                title="Our Core Product Categories"
+                description="Explore the seven product lines we manufacture and trade for everyday commercial and hospitality operations."
+              />
+              <Link
+                href="/products"
+                className="group inline-flex shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-coffee transition-colors hover:text-espresso"
+              >
+                <span>Browse All Products</span>
+                <ArrowRight
+                  className="h-4 w-4 text-caramel transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {PRODUCT_CATEGORIES.map((category, idx) => (
-              <Reveal key={category.id} delayMs={idx * 50}>
+              <Reveal key={category.id} delayMs={idx * 55}>
                 <Link
                   href={`/products?category=${category.id}`}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-espresso/10 bg-cream/50 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-caramel hover:bg-cream"
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-espresso/10 bg-cream/50 p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-caramel hover:bg-cream hover:shadow-[0_16px_36px_-20px_rgba(36,21,15,0.25)] active:translate-y-0 active:scale-[0.99]"
                 >
                   <div>
                     <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-coffee">
@@ -270,7 +299,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <EnquiryCtaBanner />
+      <EnquiryCtaBanner whatsappMessage={WHATSAPP_MESSAGES.general} />
     </>
   );
 }

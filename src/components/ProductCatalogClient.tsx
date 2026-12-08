@@ -9,6 +9,7 @@ import {
   type ProductCategoryId,
 } from "@/lib/catalog";
 import { ProductCard } from "@/components/ProductCard";
+import { Reveal } from "@/components/Reveal";
 
 const VALID_CATEGORY_IDS = new Set<string>(
   PRODUCT_CATEGORIES.map((category) => category.id)
@@ -73,7 +74,7 @@ export function ProductCatalogClient() {
         <CategoryQuerySync onSync={setActiveCategory} />
       </Suspense>
       {/* Sticky Category Filter Bar */}
-      <div className="sticky top-[76px] z-30 border-b border-espresso/10 bg-cream/95 backdrop-blur-md lg:top-[82px]">
+      <div className="sticky top-[66px] z-30 border-b border-espresso/10 bg-cream/95 backdrop-blur-md md:top-[99px] lg:top-[103px]">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-coffee">
@@ -94,7 +95,7 @@ export function ProductCatalogClient() {
                 role="tab"
                 aria-selected={activeCategory === "all"}
                 onClick={() => handleSelectCategory("all")}
-                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all ${
+                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-200 active:scale-[0.97] ${
                   activeCategory === "all"
                     ? "bg-espresso text-white shadow-sm"
                     : "border border-espresso/15 bg-white text-espresso hover:border-coffee hover:text-coffee"
@@ -112,7 +113,7 @@ export function ProductCatalogClient() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => handleSelectCategory(category.id)}
-                    className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all ${
+                    className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-200 active:scale-[0.97] ${
                       isSelected
                         ? "bg-espresso text-white shadow-sm"
                         : "border border-espresso/15 bg-white text-espresso hover:border-coffee hover:text-coffee"
@@ -136,29 +137,37 @@ export function ProductCatalogClient() {
             aria-labelledby={`heading-${category.id}`}
             className="scroll-mt-40"
           >
-            <div className="flex flex-col justify-between gap-4 border-b border-espresso/10 pb-6 md:flex-row md:items-end">
-              <div className="max-w-2xl">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-coffee">
-                  Category 0{sectionIdx + 1}
+            <Reveal>
+              <div className="flex flex-col justify-between gap-4 border-b border-espresso/10 pb-6 md:flex-row md:items-end">
+                <div className="max-w-2xl">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-coffee">
+                    Category 0{sectionIdx + 1}
+                  </span>
+                  <h2
+                    id={`heading-${category.id}`}
+                    className="mt-2 font-serif text-3xl font-semibold text-espresso sm:text-4xl"
+                  >
+                    {category.label}
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-charcoal/80 sm:text-base">
+                    {category.description}
+                  </p>
+                </div>
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-coffee">
+                  {items.length} {items.length === 1 ? "Product" : "Products"}
                 </span>
-                <h2
-                  id={`heading-${category.id}`}
-                  className="mt-2 font-serif text-3xl font-semibold text-espresso sm:text-4xl"
-                >
-                  {category.label}
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-charcoal/80 sm:text-base">
-                  {category.description}
-                </p>
               </div>
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-coffee">
-                {items.length} {items.length === 1 ? "Product" : "Products"}
-              </span>
-            </div>
+            </Reveal>
 
             <div className="mt-8 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-              {items.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {items.map((product, itemIdx) => (
+                <Reveal
+                  key={product.id}
+                  variant="scale"
+                  delayMs={(itemIdx % 3) * 75}
+                >
+                  <ProductCard product={product} />
+                </Reveal>
               ))}
             </div>
           </section>

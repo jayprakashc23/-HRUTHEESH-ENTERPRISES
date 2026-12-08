@@ -1,13 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BUSINESS } from "@/lib/business";
 
 interface BrandLogoProps {
   /**
+   * Server-verified path to the original company logo inside public/, or null
+   * when no image file has been placed yet.
+   */
+  logoSrc?: string | null;
+  /**
    * "light" renders cleanly on light surfaces (white/cream header).
-   * "dark-surface" places the untouched original logo on a subtle light plaque
-   * so original logo colours are never altered, inverted, or lost on Espresso backgrounds.
+   * "dark-surface" renders on Espresso backgrounds (footer), placing any
+   * original logo image on a light plaque so original colours stay untouched.
    */
   surface?: "light" | "dark-surface";
   size?: "sm" | "md" | "lg";
@@ -15,64 +20,72 @@ interface BrandLogoProps {
 }
 
 export function BrandLogo({
+  logoSrc = null,
   surface = "light",
   size = "md",
   showWordmarkAlongside = true,
 }: BrandLogoProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  // Catch any image error that happened before React hydration attached onError
+  useEffect(() => {
+    setImgFailed(false);
+  }, [logoSrc]);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) {
+      setImgFailed(true);
+    }
+  }, [logoSrc]);
+
+  const hasValidLogoImage = Boolean(logoSrc) && !imgFailed;
 
   const heightClass =
     size === "sm"
-      ? "h-9 max-w-[140px]"
+      ? "h-8 max-w-[120px] sm:h-9 sm:max-w-[136px]"
       : size === "lg"
-        ? "h-14 max-w-[200px]"
-        : "h-11 max-w-[168px]";
+        ? "h-12 max-w-[180px] sm:h-14 sm:max-w-[200px]"
+        : "h-9 max-w-[132px] sm:h-10 sm:max-w-[152px] xl:h-11 xl:max-w-[168px]";
 
-  const logoElement = !imgFailed ? (
-    // Use standard <img> so the original public/images/logo.png renders at its
-    // exact native aspect ratio without distortion, recolouring, or filters.
-    <img
-      src={BUSINESS.logoPath}
-      alt={BUSINESS.name}
-      onError={() => setImgFailed(true)}
-      className={`${heightClass} w-auto object-contain select-none`}
-    />
-  ) : (
-    <div
-      className={`flex items-center gap-2.5 ${
-        surface === "dark-surface" ? "text-espresso" : "text-espresso"
-      }`}
-    >
-      <span
-        aria-hidden="true"
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-espresso font-serif text-lg font-semibold tracking-wide text-caramel"
-      >
-        HE
-      </span>
-      <div className="leading-tight">
-        <span className="block font-serif text-base font-semibold tracking-wide text-espresso sm:text-lg">
-          HRUTHEESH
-        </span>
-        <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-coffee">
-          Enterprises
-        </span>
-      </div>
-    </div>
-  );
+  const monogramClass =
+    size === "sm"
+      ? "h-8 w-8 text-sm"
+      : size === "lg"
+        ? "h-12 w-12 text-xl"
+        : "h-9 w-9 text-sm sm:h-10 sm:w-10 sm:text-base";
 
   if (surface === "dark-surface") {
     return (
-      <div className="inline-flex items-center gap-3.5">
-        <div className="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-sm">
-          {logoElement}
-        </div>
-        {showWordmarkAlongside && !imgFailed && (
-          <div className="leading-tight">
-            <span className="block font-serif text-base font-semibold tracking-wide text-white">
+      <div className="inline-flex shrink-0 items-center gap-3">
+        {hasValidLogoImage && logoSrc ? (
+          <div className="inline-flex shrink-0 items-center rounded-xl bg-white px-3 py-1.5 shadow-sm">
+            {/* Standard <img> preserves exact native aspect ratio and colours */}
+            <img
+              ref={imgRef}
+              src={logoSrc}
+              alt={`${BUSINESS.shortName} company logo`}
+              onError={() => setImgFailed(true)}
+              className={`${heightClass} w-auto object-contain select-none`}
+            />
+          </div>
+        ) : (
+          <span
+            aria-hidden="true"
+            className={`inline-flex shrink-0 items-center justify-center rounded-lg border border-caramel/45 bg-white/[0.06] font-serif font-semibold tracking-wide text-caramel ${monogramClass}`}
+          >
+            HE
+          </span>
+        )}
+
+        {showWordmarkAlongside && (
+          <div className="leading-tight whitespace-nowrap">
+            <span className="block font-serif text-base font-semibold tracking-[0.04em] text-white sm:text-[17px]">
               HRUTHEESH ENTERPRISES
             </span>
-            <span className="block text-[11px] uppercase tracking-[0.2em] text-caramel">
-              Est. {BUSINESS.establishedYear} · Bengaluru
+            <span className="mt-0.5 block text-[10.5px] font-medium uppercase tracking-[0.2em] text-caramel">
+              Est. {BUSINESS.establishedYear} · {BUSINESS.address.city}
             </span>
           </div>
         )}
@@ -81,15 +94,32 @@ export function BrandLogo({
   }
 
   return (
-    <div className="inline-flex items-center gap-3">
-      {logoElement}
-      {showWordmarkAlongside && !imgFailed && (
-        <div className="hidden leading-tight sm:block">
-          <span className="block font-serif text-[15px] font-semibold tracking-[0.04em] text-espresso">
-            HRUTHEESH ENTERPRISES
+    <div className="inline-flex shrink-0 items-center gap-2.5 sm:gap-3">
+      {hasValidLogoImage && logoSrc ? (
+        // Standard <img> preserves exact native aspect ratio and original colours
+        <img
+          ref={imgRef}
+          src={logoSrc}
+          alt={`${BUSINESS.shortName} company logo`}
+          onError={() => setImgFailed(true)}
+          className={`${heightClass} w-auto shrink-0 object-contain select-none`}
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className={`inline-flex shrink-0 items-center justify-center rounded-lg border border-caramel/35 bg-espresso font-serif font-semibold tracking-wide text-caramel shadow-sm ${monogramClass}`}
+        >
+          HE
+        </span>
+      )}
+
+      {showWordmarkAlongside && (
+        <div className="leading-none whitespace-nowrap">
+          <span className="block font-serif text-[15px] font-semibold tracking-[0.05em] text-espresso sm:text-[16.5px] xl:text-[18px]">
+            HRUTHEESH
           </span>
-          <span className="block text-[10px] font-medium uppercase tracking-[0.2em] text-coffee">
-            Since {BUSINESS.establishedYear}
+          <span className="mt-1 block text-[9.5px] font-semibold uppercase tracking-[0.24em] text-coffee sm:text-[10px]">
+            Enterprises
           </span>
         </div>
       )}
