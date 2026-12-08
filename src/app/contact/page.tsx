@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import {
+  ArrowUpRight,
   Building2,
   ExternalLink,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
 } from "lucide-react";
-import { BUSINESS, getWhatsAppUrl } from "@/lib/business";
+import { BUSINESS, WHATSAPP_MESSAGES, getWhatsAppUrl } from "@/lib/business";
 import { PageHero } from "@/components/PageHero";
-import { ContactEnquiryForm } from "@/components/ContactEnquiryForm";
+import { WhatsAppEnquirySection } from "@/components/WhatsAppEnquirySection";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
@@ -19,9 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const whatsAppUrl = getWhatsAppUrl(
-    `Hello ${BUSINESS.name}, I would like to enquire about your products.`
-  );
+  const whatsAppUrl = getWhatsAppUrl(WHATSAPP_MESSAGES.general);
 
   return (
     <>
@@ -117,20 +116,22 @@ export default function ContactPage() {
                   </li>
                 </ul>
 
-                {/* WhatsApp direct contact button */}
-                {whatsAppUrl && (
-                  <div className="mt-8 border-t border-cream/15 pt-6">
-                    <a
-                      href={whatsAppUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-caramel px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso transition-all duration-200 hover:-translate-y-0.5 hover:bg-cream active:translate-y-0 active:scale-[0.98]"
-                    >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      <span>Message on WhatsApp</span>
-                    </a>
-                  </div>
-                )}
+                {/* Primary WhatsApp direct contact button */}
+                <div className="mt-8 border-t border-cream/15 pt-6">
+                  <a
+                    href={whatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-caramel via-[#E0B57A] to-caramel px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 active:scale-[0.98]"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-espresso transition-transform duration-200 group-hover:scale-110" />
+                    <span>Send Enquiry on WhatsApp</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
               </div>
               </Reveal>
 
@@ -173,10 +174,10 @@ export default function ContactPage() {
               </Reveal>
             </div>
 
-            {/* Right Column: Contact Enquiry Form */}
+            {/* Right Column: Direct WhatsApp Enquiry Section */}
             <Reveal delayMs={90} className="scroll-mt-32 lg:col-span-7">
-              <div id="enquiry-form" className="scroll-mt-32">
-                <ContactEnquiryForm />
+              <div id="whatsapp-enquiry" className="scroll-mt-32">
+                <WhatsAppEnquirySection />
               </div>
             </Reveal>
           </div>

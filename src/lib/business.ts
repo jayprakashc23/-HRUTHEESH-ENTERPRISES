@@ -35,36 +35,57 @@ export const BUSINESS = {
   /**
    * Official HRUTHEESH ENTERPRISES WhatsApp enquiry number (+91 9902268084).
    */
-  whatsappNumber:
-    (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919902268084").replace(
-      /\D/g,
-      ""
-    ) || "919902268084",
+  whatsappNumber: "919902268084",
+  whatsappDisplay: "+91 99022 68084",
 } as const;
 
+export function buildWhatsAppEnquiryMessage(productOrService?: string): string {
+  const interestLine = productOrService?.trim()
+    ? `Product or Service Interested In: ${productOrService.trim()}`
+    : "Product or Service Interested In:";
+
+  return [
+    "Hello Hrutheesh Enterprises,",
+    "",
+    "I would like to enquire about your products and services.",
+    "",
+    "Name:",
+    "Business / Organisation:",
+    interestLine,
+    "Message:",
+    "",
+    "Please share more details and pricing.",
+    "",
+    "Thank you.",
+  ].join("\n");
+}
+
 export const WHATSAPP_MESSAGES = {
-  general:
-    "Hello Hrutheesh Enterprises, I would like to enquire about your coffee, tea, vending machines, and commercial hygiene supplies.",
-  quote:
-    "Hello Hrutheesh Enterprises, I would like to request a quote for my business requirements.",
-  hero:
-    "Hello Hrutheesh Enterprises, I visited your website and would like to enquire about your coffee, tea, vending machine, and commercial supply solutions.",
-  vending:
-    "Hello Hrutheesh Enterprises, I would like to enquire about your commercial tea, coffee, and filter coffee vending machines.",
-  bulk:
-    "Hello Hrutheesh Enterprises, I would like to request a quote for bulk beverage, vending machine, or commercial hygiene supply.",
+  general: buildWhatsAppEnquiryMessage(),
+  contact: buildWhatsAppEnquiryMessage(),
+  quote: buildWhatsAppEnquiryMessage("Business Quote Request"),
+  hero: buildWhatsAppEnquiryMessage(
+    "Coffee, Tea, Vending Machines & Commercial Supplies"
+  ),
+  vending: buildWhatsAppEnquiryMessage(
+    "Commercial Tea, Coffee & Filter Coffee Vending Machines"
+  ),
+  bulk: buildWhatsAppEnquiryMessage(
+    "Bulk Beverage, Vending Machine & Commercial Hygiene Supply"
+  ),
   category: (categoryTitle: string) =>
-    `Hello Hrutheesh Enterprises, I would like to enquire about your ${categoryTitle}. Please share product details and commercial pricing.`,
-  product: (productName: string) =>
-    `Hello Hrutheesh Enterprises, I am interested in ${productName}. Please share details and commercial pricing.`,
+    buildWhatsAppEnquiryMessage(categoryTitle),
+  product: (productName: string) => buildWhatsAppEnquiryMessage(productName),
   industry: (sectorName: string) =>
-    `Hello Hrutheesh Enterprises, I would like to enquire about beverage, vending, and hygiene supply solutions for ${sectorName}.`,
+    buildWhatsAppEnquiryMessage(
+      `Beverage, Vending & Hygiene Solutions for ${sectorName}`
+    ),
 } as const;
 
 export function getWhatsAppUrl(prefilledMessage?: string): string {
   const base = `https://wa.me/${BUSINESS.whatsappNumber}`;
-  if (!prefilledMessage) return base;
-  return `${base}?text=${encodeURIComponent(prefilledMessage)}`;
+  const message = prefilledMessage ?? WHATSAPP_MESSAGES.general;
+  return `${base}?text=${encodeURIComponent(message)}`;
 }
 
 export const NAV_LINKS = [

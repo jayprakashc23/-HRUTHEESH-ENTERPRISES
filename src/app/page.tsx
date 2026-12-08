@@ -592,16 +592,31 @@ export default function HomePage() {
                       housekeeping options.
                     </p>
                   </div>
-                  <Link
-                    href="/vending-solutions"
-                    className="group/cta mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-caramel via-[#E0B57A] to-caramel px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-espresso shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 active:scale-[0.98]"
-                  >
-                    <span>Explore Vending Solutions</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </Link>
+                  <div className="mt-6 flex flex-col gap-2.5">
+                    <a
+                      href={getWhatsAppUrl(WHATSAPP_MESSAGES.vending)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/wa inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-caramel via-[#E0B57A] to-caramel px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-espresso shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 active:scale-[0.98]"
+                    >
+                      <WhatsAppIcon className="h-3.5 w-3.5 shrink-0 text-espresso transition-transform duration-200 group-hover/wa:scale-110" />
+                      <span>Vending Machine Enquiry</span>
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover/wa:translate-x-0.5 group-hover/wa:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <Link
+                      href="/vending-solutions"
+                      className="group/cta inline-flex items-center justify-center gap-2 rounded-full border border-cream/30 bg-white/[0.05] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all duration-200 hover:border-caramel hover:text-caramel active:scale-[0.98]"
+                    >
+                      <span>Explore Vending Solutions</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 text-caramel transition-transform duration-200 group-hover/cta:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </Reveal>
@@ -701,12 +716,19 @@ export default function HomePage() {
                     aria-hidden="true"
                   />
                 </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-espresso/20 bg-cream/50 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso transition-all duration-200 hover:-translate-y-0.5 hover:border-coffee hover:bg-cream hover:text-coffee active:translate-y-0 active:scale-[0.98]"
+                <a
+                  href={getWhatsAppUrl(WHATSAPP_MESSAGES.contact)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-full border border-espresso/20 bg-cream/50 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso transition-all duration-200 hover:-translate-y-0.5 hover:border-coffee hover:bg-cream hover:text-coffee active:translate-y-0 active:scale-[0.98]"
                 >
-                  <span>Contact Our Office</span>
-                </Link>
+                  <WhatsAppIcon className="h-4 w-4 shrink-0 text-coffee transition-transform duration-200 group-hover:scale-110" />
+                  <span>Contact Us on WhatsApp</span>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 shrink-0 text-coffee transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
               </div>
             </Reveal>
           </div>
