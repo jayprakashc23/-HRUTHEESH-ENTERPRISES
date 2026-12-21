@@ -1,13 +1,13 @@
 export type ProductCategoryId =
-  | "coffee-products"
-  | "tea-products"
-  | "premix-products"
-  | "beverage-products"
-  | "vending-machines"
-  | "filter-coffee-machines"
-  | "cleaning-hygiene";
-
-export type HygieneVisualVariant = "cleaning" | "hygiene" | "housekeeping";
+  | "water-dispensers"
+  | "other-products"
+  | "tea-bags"
+  | "filter-coffee-machine"
+  | "tea-mix-powder"
+  | "filter-coffee"
+  | "premix-coffee-powder"
+  | "premix-coffee-machine"
+  | "clean-and-hygiene-products";
 
 export interface ProductCategoryMeta {
   id: ProductCategoryId;
@@ -22,9 +22,8 @@ export interface ProductItem {
   categoryId: ProductCategoryId;
   categoryLabel: string;
   description: string;
-  image?: string;
+  image: string;
   imageAlt: string;
-  hygieneVariant?: HygieneVisualVariant;
 }
 
 export interface HomeCategoryCard {
@@ -63,283 +62,530 @@ export interface IndustrySector {
 
 export const PRODUCT_CATEGORIES: readonly ProductCategoryMeta[] = [
   {
-    id: "coffee-products",
-    label: "Coffee Products",
-    shortLabel: "Coffee",
+    id: "water-dispensers",
+    label: "Water Dispensers",
+    shortLabel: "Water Dispensers",
     description:
-      "Traditional filter coffee powder and roasted coffee beans for authentic commercial brewing.",
+      "Commercial Atlantis hot, normal, and cold floor-standing water dispensers for offices, institutions, and hospitality spaces.",
   },
   {
-    id: "tea-products",
-    label: "Tea Products",
-    shortLabel: "Tea",
+    id: "other-products",
+    label: "Other Products",
+    shortLabel: "Other Products",
     description:
-      "Brisk Assam tea powder and convenient tea bags for everyday workplace and hospitality service.",
+      "Essential pantry accompaniments including wooden stirrers, sugar sachets, refined sugar, jaggery powder, Horlicks, and Boost.",
   },
   {
-    id: "premix-products",
-    label: "Premix Products",
-    shortLabel: "Premixes",
+    id: "tea-bags",
+    label: "Tea Bags",
+    shortLabel: "Tea Bags",
     description:
-      "Instant coffee, tea, badam, and lemon tea premixes formulated for smooth, quick beverage preparation.",
+      "Single-serve Lipton green tea and Tetley masala and ginger tea bags tailored for offices, lounges, and hospitality trays.",
   },
   {
-    id: "beverage-products",
-    label: "Beverage Products",
-    shortLabel: "Beverages",
+    id: "filter-coffee-machine",
+    label: "Filter Coffee Machine",
+    shortLabel: "Filter Coffee Machine",
     description:
-      "Well-known malted beverage options including Boost and Horlicks for commercial pantries and retail.",
+      "Commercial fresh-milk and bean-to-cup coffee machines from Unilever and TATA MyBistro for workplaces, hotels, and cafés.",
   },
   {
-    id: "vending-machines",
-    label: "Vending Machines",
-    shortLabel: "Vending Machines",
+    id: "tea-mix-powder",
+    label: "Tea Mix Powder",
+    shortLabel: "Tea Mix Powder",
     description:
-      "Commercial tea and coffee vending machines designed for consistent dispensing in busy spaces.",
+      "Commercial tea premixes and hotel-blend tea powders including Brooke Bond, Atlantis, Amazon Vending Solutions, Beverich, and Sree Krishna.",
   },
   {
-    id: "filter-coffee-machines",
-    label: "Filter Coffee Machines",
-    shortLabel: "Filter Coffee Machines",
+    id: "filter-coffee",
+    label: "Filter Coffee",
+    shortLabel: "Filter Coffee",
     description:
-      "Commercial filter coffee machines crafted for traditional decoction-style filter coffee service.",
+      "Authentic South Indian filter coffee powders including Bru Green Label and Sree Krishna medium roast coffee-chicory blends.",
   },
   {
-    id: "cleaning-hygiene",
-    label: "Cleaning and Hygiene Supplies",
-    shortLabel: "Cleaning & Hygiene",
+    id: "premix-coffee-powder",
+    label: "Premix Coffee Powder",
+    shortLabel: "Premix Coffee Powder",
     description:
-      "Commercial cleaning, hygiene, and housekeeping supplies for well-maintained workplaces and facilities.",
+      "Instant vending coffee premix powders from BRU, Atlantis, Amazon Vending Solutions, and Nescafé for consistent workplace dispensing.",
+  },
+  {
+    id: "premix-coffee-machine",
+    label: "Premix Coffee Machine",
+    shortLabel: "Premix Coffee Machine",
+    description:
+      "Commercial Atlantis hot and cold premix beverage vending machines built for fast, uniform dispensing in busy spaces.",
+  },
+  {
+    id: "clean-and-hygiene-products",
+    label: "Clean and Hygiene Products",
+    shortLabel: "Clean & Hygiene",
+    description:
+      "Commercial bulk cleaning and hygiene refills from Domex Professional, Lifebuoy Total 10, and Vim Professional for daily facility care.",
   },
 ] as const;
 
 export const PRODUCTS: readonly ProductItem[] = [
-  // Coffee Products
+  // 1. Water Dispensers
   {
-    id: "filter-coffee-powder",
-    name: "Filter Coffee Powder",
-    categoryId: "coffee-products",
-    categoryLabel: "Coffee Products",
+    id: "atlantis-prime-water-dispenser",
+    name: "Atlantis Prime Hot, Normal & Cold Water Dispenser",
+    categoryId: "water-dispensers",
+    categoryLabel: "Water Dispensers",
     description:
-      "Finely ground traditional filter coffee powder offering warm aroma and balanced flavour for workplaces, eateries, and hospitality service.",
-    image: "/images/photos/product-filter-coffee-powder.jpg",
-    imageAlt: "Freshly ground filter coffee powder beside a traditional stainless steel coffee filter",
+      "Floor-standing Atlantis Prime water dispenser featuring dedicated hot, normal, and cold water taps for offices, reception lounges, institutions, and commercial spaces.",
+    image: "/images/products/water-dispenser-atlantis-prime.jpeg",
+    imageAlt:
+      "Atlantis Prime white and blue floor-standing hot, normal, and cold water dispenser with three taps",
   },
   {
-    id: "coffee-beans",
-    name: "Coffee Beans",
-    categoryId: "coffee-products",
-    categoryLabel: "Coffee Products",
+    id: "atlantis-signature-water-dispenser",
+    name: "Atlantis Signature (The Art Series) Water Dispenser",
+    categoryId: "water-dispensers",
+    categoryLabel: "Water Dispensers",
     description:
-      "Selected roasted whole coffee beans supplied for commercial brewing counters, cafés, restaurants, and hospitality beverage setups.",
-    image: "/images/photos/product-coffee-beans.jpg",
-    imageAlt: "Roasted whole coffee beans in a ceramic tasting bowl",
-  },
-
-  // Tea Products
-  {
-    id: "assam-tea-powder",
-    name: "Assam Tea Powder",
-    categoryId: "tea-products",
-    categoryLabel: "Tea Products",
-    description:
-      "Rich, brisk Assam tea powder suited for daily tea brewing across corporate pantries, restaurants, hotels, and institutional kitchens.",
-    image: "/images/photos/product-assam-tea-powder.jpg",
-    imageAlt: "Assam tea granules in a stoneware bowl alongside a steaming glass cup of tea",
+      "Atlantis Signature Art Series floor-standing water dispenser with hot, normal, and cold taps suited for executive offices, hospitality lounges, and commercial spaces.",
+    image: "/images/products/water-dispenser-atlantis-signature.jpeg",
+    imageAlt:
+      "Atlantis Signature The Art Series champagne gold floral floor-standing water dispenser with three taps",
   },
   {
-    id: "tea-bags",
-    name: "Tea Bags",
-    categoryId: "tea-products",
-    categoryLabel: "Tea Products",
+    id: "atlantis-sky-water-dispenser",
+    name: "Atlantis Sky Hot, Normal & Cold Water Dispenser",
+    categoryId: "water-dispensers",
+    categoryLabel: "Water Dispensers",
     description:
-      "Convenient single-serve tea bags tailored for guest rooms, boardrooms, lounges, and self-service office refreshment bays.",
-    image: "/images/photos/product-tea-bags.jpg",
-    imageAlt: "Unbleached tea bags arranged neatly beside a steaming porcelain cup of amber tea",
-  },
-
-  // Premix Products
-  {
-    id: "coffee-premix-powder",
-    name: "Coffee Premix Powder",
-    categoryId: "premix-products",
-    categoryLabel: "Premix Products",
-    description:
-      "Instant coffee premix powder crafted for quick, consistent preparation in vending machines and commercial office pantries.",
-    image: "/images/photos/product-coffee-tea-premix.jpg",
-    imageAlt: "Coffee and tea premix powders beside steaming porcelain cups",
+      "Floor-standing Atlantis Sky water dispenser equipped with three lever taps for hot, normal, and cold drinking water across workplaces, campuses, and commercial floors.",
+    image: "/images/products/water-dispenser-atlantis-sky.jpeg",
+    imageAlt:
+      "Atlantis Sky white and blue floor-standing hot, normal, and cold water dispenser with three lever taps",
   },
   {
-    id: "tea-premix-powder",
-    name: "Tea Premix Powder",
-    categoryId: "premix-products",
-    categoryLabel: "Premix Products",
+    id: "atlantis-blaque-water-dispenser",
+    name: "Atlantis Blaque Hot, Normal & Cold Water Dispenser",
+    categoryId: "water-dispensers",
+    categoryLabel: "Water Dispensers",
     description:
-      "Smooth instant tea premix powder offering dependable taste and quick dispensing for workplaces and commercial refreshment counters.",
-    image: "/images/photos/product-tea-premix.jpg",
-    imageAlt: "Spiced tea premix powder in a ceramic bowl beside a steaming cup of masala tea",
-  },
-  {
-    id: "badam-premix",
-    name: "Badam Premix",
-    categoryId: "premix-products",
-    categoryLabel: "Premix Products",
-    description:
-      "Aromatic badam beverage premix suited for office breakrooms, hospitality lounges, cafeterias, and institutional menus.",
-    image: "/images/photos/product-badam-premix.jpg",
-    imageAlt: "Warm glass of saffron-tinted badam milk beside almond premix powder and cardamom",
-  },
-  {
-    id: "lemon-tea-premix",
-    name: "Lemon Tea Premix",
-    categoryId: "premix-products",
-    categoryLabel: "Premix Products",
-    description:
-      "Light, refreshing lemon tea premix designed for effortless preparation across corporate workspaces and hospitality counters.",
-    image: "/images/photos/product-lemon-tea-premix.jpg",
-    imageAlt: "Bright golden steaming porcelain cup of hot lemon tea on travertine stone",
+      "Sleek black Atlantis Blaque floor-standing water dispenser providing convenient hot, normal, and cold water dispensing for corporate pantries and commercial establishments.",
+    image: "/images/products/water-dispenser-atlantis-blaque.jpeg",
+    imageAlt:
+      "Atlantis Blaque black floor-standing hot, normal, and cold water dispenser with three push-button dispensers",
   },
 
-  // Beverage Products
+  // 2. Other Products
   {
-    id: "boost",
-    name: "Boost",
-    categoryId: "beverage-products",
-    categoryLabel: "Beverage Products",
+    id: "wooden-coffee-stirrers",
+    name: "Wooden Coffee Stirrers (Bulk Pack)",
+    categoryId: "other-products",
+    categoryLabel: "Other Products",
     description:
-      "Malted chocolate beverage powder supplied for workplace pantries, educational institutions, hospitality counters, and retail needs.",
-    image: "/images/photos/product-boost-malt.jpg",
-    imageAlt: "Rich cocoa-malt beverage powder and steaming ceramic mug on dark wood and stone",
+      "Single-use wooden beverage stirrers supplied in bulk packs for office pantries, vending machine stations, cafés, events, and hospitality counters.",
+    image: "/images/products/other-wooden-coffee-stirrers.jpeg",
+    imageAlt:
+      "Bulk pack of disposable wooden coffee and tea stirrers for commercial beverage counters",
   },
   {
-    id: "horlicks",
-    name: "Horlicks",
-    categoryId: "beverage-products",
-    categoryLabel: "Beverage Products",
+    id: "trust-sugar-sachets-5g",
+    name: "Trust White & Demerara Brown Sugar Sachets (5g)",
+    categoryId: "other-products",
+    categoryLabel: "Other Products",
     description:
-      "Classic malted milk beverage powder available for offices, institutional dining spaces, hotels, and retail supply.",
-    image: "/images/photos/product-horlicks-malt.jpg",
-    imageAlt: "Golden malted milk powder beside steaming cream ceramic mugs",
+      "Hygienic 5g single-serve Trust Classic white and Demerara brown sugar sachets suited for hotel rooms, boardrooms, cafés, and self-service tea and coffee counters.",
+    image: "/images/products/other-trust-sugar-sachets-5g.jpeg",
+    imageAlt:
+      "Trust Classic white and Demerara brown 5g sugar sachets by Simbhaoli Sugars",
+  },
+  {
+    id: "parrys-white-label-sugar",
+    name: "Parry's White Label Sugar",
+    categoryId: "other-products",
+    categoryLabel: "Other Products",
+    description:
+      "Parry's White Label sulphur-free process sugar supplied for daily tea and coffee preparation across corporate pantries, restaurants, hotels, and commercial kitchens.",
+    image: "/images/products/other-parrys-white-label-sugar.jpeg",
+    imageAlt:
+      "Parry's White Label Sulphur Free Process refined sugar pack",
+  },
+  {
+    id: "parrys-jaggery-powder",
+    name: "Parry's Jaggery Powder",
+    categoryId: "other-products",
+    categoryLabel: "Other Products",
+    description:
+      "Convenient Parry's jaggery powder offering a natural sweetener option for filter coffee, tea, and everyday workplace and hospitality beverage counters.",
+    image: "/images/products/other-parrys-jaggery-powder.jpeg",
+    imageAlt:
+      "Parry's Jaggery Powder pack for natural sweetening of tea and filter coffee",
+  },
+  {
+    id: "horlicks-classic-malt",
+    name: "Horlicks Classic Malt (Refill Pack)",
+    categoryId: "other-products",
+    categoryLabel: "Other Products",
+    description:
+      "Classic malted milk beverage refill pack supplied for office pantries, institutional dining areas, hospitality counters, and retail requirements.",
+    image: "/images/products/other-horlicks-classic-malt.jpeg",
+    imageAlt:
+      "Horlicks Classic Malt Super Foods refill pack for commercial pantries and retail",
+  },
+  {
+    id: "boost-malt-drink",
+    name: "Boost Malt Based Food (Refill Pack)",
+    categoryId: "other-products",
+    categoryLabel: "Other Products",
+    description:
+      "Popular chocolate-flavoured malted beverage refill pack supplied for workplace pantries, educational institutions, hospitality service, and retail supply.",
+    image: "/images/products/other-boost-malt-drink.jpeg",
+    imageAlt:
+      "Boost Malt Based Food chocolate malt beverage refill pack",
   },
 
-  // Vending Machines
+  // 3. Tea Bags
   {
-    id: "tea-vending-machines",
-    name: "Tea Vending Machines",
-    categoryId: "vending-machines",
-    categoryLabel: "Vending Machines",
+    id: "lipton-honey-lemon-green-tea-bags",
+    name: "Lipton Honey Lemon Green Tea (100 Tea Bags)",
+    categoryId: "tea-bags",
+    categoryLabel: "Tea Bags",
     description:
-      "Commercial tea vending machines enabling convenient, uniform hot tea dispensing for offices, institutions, and commercial floors.",
-    image: "/images/photos/vending-tea-machine.jpg",
-    imageAlt: "Commercial beverage dispensing station with lined porcelain cups in a modern pantry",
+      "Lipton Honey Lemon flavoured green tea in a 100 tea bag commercial pack, convenient for corporate pantries, guest rooms, lounges, and hospitality trays.",
+    image: "/images/products/tea-bags-lipton-honey-lemon-green-tea.jpeg",
+    imageAlt: "Lipton Honey Lemon Green Tea box containing 100 tea bags",
   },
   {
-    id: "coffee-vending-machines",
-    name: "Coffee Vending Machines",
-    categoryId: "vending-machines",
-    categoryLabel: "Vending Machines",
+    id: "lipton-clear-light-green-tea-bags",
+    name: "Lipton Clear & Light Green Tea (50 Tea Bags)",
+    categoryId: "tea-bags",
+    categoryLabel: "Tea Bags",
     description:
-      "Commercial coffee vending machines suited for smooth everyday coffee service in corporate offices, lobbies, and commercial spaces.",
-    image: "/images/photos/vending-coffee-machine.jpg",
-    imageAlt: "Sleek commercial tabletop coffee vending machine pouring coffee into a porcelain cup",
+      "Lipton Clear & Light green tea in a 50 tea bag pack, offering a clean, light brew for offices, boardrooms, and hospitality refreshment bays.",
+    image: "/images/products/tea-bags-lipton-clear-light-green-tea.jpeg",
+    imageAlt: "Lipton Clear & Light Green Tea box containing 50 tea bags",
+  },
+  {
+    id: "tetley-masala-chai-tea-bags",
+    name: "Tetley Masala Chai Black Tea (50 Tea Bags)",
+    categoryId: "tea-bags",
+    categoryLabel: "Tea Bags",
+    description:
+      "Tetley Masala Chai black tea in a 50 tea bag pack, bringing convenient spiced Indian chai preparation to workplaces, hotels, and reception counters.",
+    image: "/images/products/tea-bags-tetley-masala-chai.jpeg",
+    imageAlt: "Tetley Masala Chai black tea box containing 50 tea bags",
+  },
+  {
+    id: "tetley-ginger-zing-tea-bags",
+    name: "Tetley Ginger Zing Flavoured Tea (50 Tea Bags)",
+    categoryId: "tea-bags",
+    categoryLabel: "Tea Bags",
+    description:
+      "Tetley Ginger Zing flavoured tea in a 50 tea bag pack, suited for quick single-serve ginger tea across office pantries, lounges, and guest hospitality trays.",
+    image: "/images/products/tea-bags-tetley-ginger-zing.jpeg",
+    imageAlt: "Tetley Ginger Zing flavoured tea box containing 50 tea bags",
   },
 
-  // Filter Coffee Machines
+  // 4. Filter Coffee Machine
   {
-    id: "filter-coffee-machines",
-    name: "Filter Coffee Machines",
-    categoryId: "filter-coffee-machines",
-    categoryLabel: "Filter Coffee Machines",
+    id: "unilever-fresh-milk-coffee-machine",
+    name: "Unilever Fresh-Milk Commercial Coffee Machine",
+    categoryId: "filter-coffee-machine",
+    categoryLabel: "Filter Coffee Machine",
     description:
-      "Commercial filter coffee machines designed to bring traditional South Indian filter coffee preparation to restaurants, hotels, and offices.",
-    image: "/images/photos/vending-filter-coffee-machine-clean.jpg",
-    imageAlt: "Brushed stainless steel commercial South Indian filter coffee machine beside brass tumblers",
+      "Commercial fresh-milk and bean-to-cup countertop coffee machine with top hopper and dual dispensing wands, suited for offices, hospitality counters, and commercial pantries.",
+    image: "/images/products/filter-coffee-machine-bean-to-cup-live.jpeg",
+    imageAlt:
+      "Unilever commercial fresh-milk bean-to-cup coffee machine installed on a pantry counter with top bean hopper and dual wands",
+  },
+  {
+    id: "tata-mybistro-black-touchscreen-machine",
+    name: "TATA MyBistro Commercial Coffee Machine (Black Touchscreen)",
+    categoryId: "filter-coffee-machine",
+    categoryLabel: "Filter Coffee Machine",
+    description:
+      "Compact black touchscreen TATA MyBistro commercial coffee machine designed for quick, consistent coffee dispensing across corporate offices and hospitality lounges.",
+    image: "/images/products/filter-coffee-machine-tata-mybistro-black.jpeg",
+    imageAlt: "TATA MyBistro black touchscreen commercial coffee machine",
+  },
+  {
+    id: "tata-mybistro-dual-wand-coffee-machine",
+    name: "TATA MyBistro Bean-to-Cup Coffee Machine (Silver/Black)",
+    categoryId: "filter-coffee-machine",
+    categoryLabel: "Filter Coffee Machine",
+    description:
+      "Commercial TATA MyBistro bean-to-cup coffee machine featuring a top bean hopper, digital selection display, and dual side wands for hotels, cafés, and executive office pantries.",
+    image: "/images/products/filter-coffee-machine-tata-mybistro-steel.jpeg",
+    imageAlt:
+      "TATA MyBistro silver and black commercial bean-to-cup coffee machine with top bean hopper and dual steam wands",
   },
 
-  // Cleaning and Hygiene Supplies
+  // 5. Tea Mix Powder
   {
-    id: "commercial-cleaning-supplies",
-    name: "Commercial Cleaning Supplies",
-    categoryId: "cleaning-hygiene",
-    categoryLabel: "Cleaning and Hygiene Supplies",
+    id: "brooke-bond-red-label-masala-tea-premix",
+    name: "Brooke Bond Red Label Masala Tea Premix",
+    categoryId: "tea-mix-powder",
+    categoryLabel: "Tea Mix Powder",
     description:
-      "Practical commercial cleaning supplies supporting daily upkeep of kitchens, pantries, dining rooms, and business premises.",
-    imageAlt: "Commercial cleaning supplies for workplaces and hospitality spaces",
-    hygieneVariant: "cleaning",
+      "Commercial Brooke Bond Red Label Masala Tea Premix formulated for quick, consistent spiced tea dispensing in vending machines and office pantries.",
+    image: "/images/products/tea-mix-brooke-bond-red-label-masala.jpeg",
+    imageAlt: "Brooke Bond Red Label Masala Tea Premix commercial vending pack",
   },
   {
-    id: "commercial-hygiene-supplies",
-    name: "Commercial Hygiene Supplies",
-    categoryId: "cleaning-hygiene",
-    categoryLabel: "Cleaning and Hygiene Supplies",
+    id: "atlantis-kadak-chai-cardamom-premix",
+    name: "Atlantis Kadak Chai 3-in-1 Cardamom Tea Premix",
+    categoryId: "tea-mix-powder",
+    categoryLabel: "Tea Mix Powder",
     description:
-      "Everyday commercial hygiene supplies curated to help maintain clean washrooms, refreshment counters, and visitor areas.",
-    imageAlt: "Commercial hygiene supplies for washrooms and commercial counters",
-    hygieneVariant: "hygiene",
+      "Atlantis Kadak Chai 3-in-1 instant cardamom tea premix designed for hot beverage vending machines and convenient workplace tea preparation.",
+    image: "/images/products/tea-mix-atlantis-kadak-chai-cardamom.jpeg",
+    imageAlt: "Atlantis Kadak Chai 3-in-1 Cardamom Tea Premix commercial pouch",
   },
   {
-    id: "housekeeping-supplies",
-    name: "Housekeeping Supplies",
-    categoryId: "cleaning-hygiene",
-    categoryLabel: "Cleaning and Hygiene Supplies",
+    id: "amazon-instacup-lemon-tea-premix",
+    name: "Amazon Vending Solutions Instacup Lemon Tea Premix",
+    categoryId: "tea-mix-powder",
+    categoryLabel: "Tea Mix Powder",
     description:
-      "Dependable housekeeping supplies for organized facility care across corporate buildings, hospitality venues, campuses, and stores.",
-    imageAlt: "Commercial housekeeping supplies for daily facility maintenance",
-    hygieneVariant: "housekeeping",
+      "Instant lemon tea premix by Amazon Vending Solutions crafted for brisk, refreshing lemon tea service in vending machines and commercial pantries.",
+    image: "/images/products/tea-mix-amazon-instacup-lemon-tea.jpeg",
+    imageAlt:
+      "Amazon Vending Solutions Instacup Lemon Tea Premix commercial pack",
+  },
+  {
+    id: "amazon-plus-cardamom-tea-premix",
+    name: "Amazon Vending Solutions Plus Instant Tea Premix (Cardamom)",
+    categoryId: "tea-mix-powder",
+    categoryLabel: "Tea Mix Powder",
+    description:
+      "Cardamom-flavoured instant tea premix by Amazon Vending Solutions formulated for smooth, dependable daily dispensing in commercial vending setups.",
+    image: "/images/products/tea-mix-amazon-plus-cardamom-tea.jpeg",
+    imageAlt:
+      "Amazon Vending Solutions Plus Instant Tea Premix Cardamom Flavour commercial pack",
+  },
+  {
+    id: "beverich-lemon-tea-premix-1kg",
+    name: "Beverich Lemon Tea Premix (1 Kg)",
+    categoryId: "tea-mix-powder",
+    categoryLabel: "Tea Mix Powder",
+    description:
+      "Beverich 1 Kg lemon tea premix pouch suited for commercial beverage dispensers, office refreshment bays, cafeterias, and institutional counters.",
+    image: "/images/products/tea-mix-beverich-lemon-tea-1kg.jpeg",
+    imageAlt: "Beverich Lemon Tea Premix 1 Kg commercial pouch",
+  },
+  {
+    id: "sree-krishna-hotel-blend-tea-powder",
+    name: "Sree Krishna Tea Powder — Hotel Blend (500g)",
+    categoryId: "tea-mix-powder",
+    categoryLabel: "Tea Mix Powder",
+    description:
+      "Sree Krishna Hotel Blend 500g tea powder blended for strong, brisk daily tea brewing across hotels, restaurants, eateries, and commercial kitchens.",
+    image: "/images/products/tea-mix-sree-krishna-hotel-blend-500g.jpeg",
+    imageAlt: "Sree Krishna Tea Powder Hotel Blend 500g pack",
+  },
+  {
+    id: "brooke-bond-taj-mahal-tea",
+    name: "Brooke Bond Taj Mahal Tea",
+    categoryId: "tea-mix-powder",
+    categoryLabel: "Tea Mix Powder",
+    description:
+      "Brooke Bond Taj Mahal tea pack supplied for rich, aromatic fresh-brewed tea service in corporate pantries, hospitality lounges, and retail counters.",
+    image: "/images/products/tea-mix-brooke-bond-taj-mahal-tea.jpeg",
+    imageAlt: "Brooke Bond Taj Mahal Tea fresh brew pack",
+  },
+
+  // 6. Filter Coffee
+  {
+    id: "bru-green-label-filter-coffee",
+    name: "Bru Green Label Filter Coffee",
+    categoryId: "filter-coffee",
+    categoryLabel: "Filter Coffee",
+    description:
+      "Bru Green Label roast and ground filter coffee blend offering classic South Indian filter coffee aroma and body for hospitality, offices, and retail.",
+    image: "/images/products/filter-coffee-bru-green-label.jpeg",
+    imageAlt: "Bru Green Label Roast and Ground Filter Coffee pack",
+  },
+  {
+    id: "sree-krishna-filter-coffee-powder-200g",
+    name: "Sree Krishna Coffee Powder — Medium Roast Blend (80/20, 200g)",
+    categoryId: "filter-coffee",
+    categoryLabel: "Filter Coffee",
+    description:
+      "Sree Krishna Medium Roast filter coffee blend (80% Coffee, 20% Chicory) in a 200g pack for rich traditional decoction and authentic South Indian filter coffee service.",
+    image: "/images/products/filter-coffee-sree-krishna-200g.jpeg",
+    imageAlt:
+      "Sree Krishna Coffee Powder Medium Roast Blend 80 percent Coffee and 20 percent Chicory 200g pack",
+  },
+
+  // 7. Premix Coffee Powder
+  {
+    id: "bru-hot-coffee-premix",
+    name: "BRU Hot Coffee Premix",
+    categoryId: "premix-coffee-powder",
+    categoryLabel: "Premix Coffee Powder",
+    description:
+      "Commercial BRU Hot Coffee Premix formulated for quick, consistent coffee dispensing in workplace vending machines and hospitality refreshment stations.",
+    image: "/images/products/premix-coffee-bru-hot-coffee.jpeg",
+    imageAlt: "BRU Hot Coffee Premix commercial vending pack",
+  },
+  {
+    id: "atlantis-kadak-coffee-premix",
+    name: "Atlantis Kadak Coffee 3-in-1 Coffee Premix",
+    categoryId: "premix-coffee-powder",
+    categoryLabel: "Premix Coffee Powder",
+    description:
+      "Atlantis Kadak Coffee 3-in-1 instant coffee premix offering strong, balanced cup consistency for commercial vending machines and office pantries.",
+    image: "/images/products/premix-coffee-atlantis-kadak-coffee.jpeg",
+    imageAlt: "Atlantis Kadak Coffee 3-in-1 Coffee Premix commercial pack",
+  },
+  {
+    id: "amazon-plus-instant-coffee-premix",
+    name: "Amazon Vending Solutions Plus Instant Coffee Premix",
+    categoryId: "premix-coffee-powder",
+    categoryLabel: "Premix Coffee Powder",
+    description:
+      "Amazon Vending Solutions Plus instant coffee premix developed for smooth, reliable dispensing in multi-option office and institutional vending machines.",
+    image: "/images/products/premix-coffee-amazon-plus-instant.jpeg",
+    imageAlt:
+      "Amazon Vending Solutions Plus Instant Coffee Premix commercial pack",
+  },
+  {
+    id: "amazon-cappuccino-coffee-premix",
+    name: "Amazon Vending Solutions Instant Cappuccino Coffee Premix",
+    categoryId: "premix-coffee-powder",
+    categoryLabel: "Premix Coffee Powder",
+    description:
+      "Amazon Vending Solutions instant cappuccino coffee premix crafted for frothy, café-style hot coffee dispensing across offices, lounges, and commercial spaces.",
+    image: "/images/products/premix-coffee-amazon-cappuccino.jpeg",
+    imageAlt:
+      "Amazon Vending Solutions Instant Cappuccino Coffee Premix commercial pack",
+  },
+  {
+    id: "nescafe-signature-blend-coffee-premix-1kg",
+    name: "Nescafé Signature Blend Coffee Premix (1 Kg)",
+    categoryId: "premix-coffee-powder",
+    categoryLabel: "Premix Coffee Powder",
+    description:
+      "Nescafé Signature Blend 1 kg commercial coffee premix designed for consistent hot coffee dispensing in corporate pantries, cafeterias, and commercial vending setups.",
+    image: "/images/products/premix-coffee-nescafe-signature-blend-1kg.jpeg",
+    imageAlt:
+      "Nescafé Signature Blend Coffee Premix 1 kg commercial vending pack",
+  },
+
+  // 8. Premix Coffee Machine
+  {
+    id: "atlantis-classic-premix-vending-machine",
+    name: "Atlantis Classic 4-Option Hot Beverage Premix Vending Machine",
+    categoryId: "premix-coffee-machine",
+    categoryLabel: "Premix Coffee Machine",
+    description:
+      "Commercial 4-option Atlantis Classic hot beverage premix vending machine for quick, consistent dispensing of instant coffee, tea, and flavoured premixes in offices and institutions.",
+    image: "/images/products/premix-machine-atlantis-classic-angle.jpeg",
+    imageAlt:
+      "Atlantis Classic 4-option commercial hot beverage premix vending machine in three-quarter view",
+  },
+  {
+    id: "atlantis-cool-vend-cold-beverage-machine",
+    name: "Atlantis Cool Vend Cold Beverage Premix Vending Machine",
+    categoryId: "premix-coffee-machine",
+    categoryLabel: "Premix Coffee Machine",
+    description:
+      "Atlantis Cool Vend commercial cold beverage premix dispenser suited for chilled cold coffee, lemon iced tea, and refreshing cold premix drinks in workplaces and cafeterias.",
+    image: "/images/products/premix-machine-atlantis-cool-vend.jpeg",
+    imageAlt:
+      "Atlantis Cool Vend cold beverage premix vending machine for cold coffee, lemon iced tea, and masala nimbu pani",
+  },
+
+  // 9. Clean and Hygiene Products
+  {
+    id: "domex-professional-toilet-cleaner-5l",
+    name: "Domex Professional Disinfectant Toilet Bowl Cleaner (5L)",
+    categoryId: "clean-and-hygiene-products",
+    categoryLabel: "Clean and Hygiene Products",
+    description:
+      "Unilever Pro Domex Professional 5L disinfectant toilet bowl cleaner supplied in commercial bulk cans for office washrooms, hotels, restaurants, and institutional facilities.",
+    image: "/images/products/hygiene-domex-professional-5l.jpeg",
+    imageAlt:
+      "Domex Professional Disinfectant Toilet Bowl Cleaner 5L bulk can by Unilever Pro",
+  },
+  {
+    id: "lifebuoy-total-10-handwash",
+    name: "Lifebuoy Total 10 Germ Protection Handwash (Bulk Can)",
+    categoryId: "clean-and-hygiene-products",
+    categoryLabel: "Clean and Hygiene Products",
+    description:
+      "Lifebuoy Total 10 germ protection liquid handwash supplied in bulk commercial refill cans for washrooms, pantries, dining areas, and visitor spaces.",
+    image: "/images/products/hygiene-lifebuoy-total10-handwash-5l.jpeg",
+    imageAlt:
+      "Lifebuoy Total 10 Germ Protection Handwash commercial bulk refill can",
+  },
+  {
+    id: "vim-professional-dishwashing-liquid-5l",
+    name: "Vim Professional No Fragrance Hand Dishwashing Liquid (5L)",
+    categoryId: "clean-and-hygiene-products",
+    categoryLabel: "Clean and Hygiene Products",
+    description:
+      "Unilever Pro Vim Professional 5L no-fragrance hand dishwashing liquid in commercial bulk cans for pantry cup care, restaurant kitchens, and hospitality cleaning.",
+    image: "/images/products/hygiene-vim-professional-dishwash-5l.jpeg",
+    imageAlt:
+      "Vim Professional No Fragrance Hand Dishwashing Liquid 5L bulk can by Unilever Pro",
   },
 ] as const;
 
 export const HOME_PRODUCT_CATEGORIES: readonly HomeCategoryCard[] = [
   {
     id: "coffee",
-    title: "Coffee Products",
+    title: "Filter Coffee & Machines",
     description:
-      "Traditional filter coffee powder and roasted coffee beans selected for rich aroma and everyday commercial consistency.",
-    items: ["Filter coffee powder", "Coffee beans"],
+      "Authentic South Indian filter coffee powders paired with commercial fresh-milk and bean-to-cup coffee machines.",
+    items: [
+      "Bru Green Label Filter Coffee",
+      "Sree Krishna Filter Coffee",
+      "Filter Coffee Machines",
+    ],
     image: "/images/photos/product-filter-coffee-powder.jpg",
     imageAlt: "Filter coffee powder and roasted coffee beans",
-    href: "/products?category=coffee-products",
+    href: "/products?category=filter-coffee",
   },
   {
     id: "tea",
-    title: "Tea Products",
+    title: "Tea Mix Powder & Tea Bags",
     description:
-      "Brisk Assam tea powder and convenient single-serve tea bags suited for daily brewing and guest hospitality.",
-    items: ["Assam tea powder", "Tea bags"],
+      "Commercial masala, cardamom, and lemon tea premixes, hotel-blend tea powders, and single-serve tea bags.",
+    items: [
+      "Red Label & Taj Mahal",
+      "Atlantis & Amazon Tea Premixes",
+      "Lipton & Tetley Tea Bags",
+    ],
     image: "/images/photos/product-assam-tea-powder.jpg",
     imageAlt: "Assam tea powder and freshly brewed tea",
-    href: "/products?category=tea-products",
+    href: "/products?category=tea-mix-powder",
   },
   {
     id: "premix",
-    title: "Premix Products",
+    title: "Premix Coffee & Pantry Essentials",
     description:
-      "Ready-to-prepare premixes and malted beverages offering dependable taste and effortless service at scale.",
+      "Instant coffee premixes for commercial dispensing alongside sugar, jaggery, stirrers, Horlicks, and Boost.",
     items: [
-      "Coffee premix",
-      "Tea premix",
-      "Badam premix",
-      "Lemon tea premix",
-      "Boost and Horlicks",
+      "BRU, Atlantis & Nescafé Premixes",
+      "Sugar Sachets & Jaggery",
+      "Horlicks, Boost & Stirrers",
     ],
     image: "/images/photos/product-coffee-tea-premix.jpg",
     imageAlt: "Coffee and tea premix powders with freshly prepared beverages",
-    href: "/products?category=premix-products",
+    href: "/products?category=premix-coffee-powder",
   },
   {
     id: "machines-hygiene",
-    title: "Machines and Hygiene",
+    title: "Machines, Water Dispensers & Hygiene",
     description:
-      "Commercial tea, coffee, and filter coffee machines alongside everyday cleaning and housekeeping supplies.",
+      "Atlantis premix vending machines, hot-normal-cold water dispensers, and commercial bulk cleaning refills.",
     items: [
-      "Coffee vending machines",
-      "Tea vending machines",
-      "Filter coffee machines",
-      "Cleaning and housekeeping supplies",
+      "Premix Coffee Machines",
+      "Atlantis Water Dispensers",
+      "Domex, Lifebuoy & Vim 5L",
     ],
     image: "/images/photos/vending-coffee-machine.jpg",
-    imageAlt: "Commercial coffee vending machine in a modern office pantry",
-    href: "/products?category=vending-machines",
+    imageAlt:
+      "Representative Indian commercial multi-option coffee and tea premix vending machine for office and institutional counters",
+    href: "/products?category=premix-coffee-machine",
   },
 ] as const;
 
@@ -349,8 +595,9 @@ export const VENDING_SOLUTIONS: readonly VendingSolutionItem[] = [
     name: "Tea Vending Machines",
     eyebrow: "01 — Commercial Tea Dispensing",
     description:
-      "Designed for establishments seeking quick, consistent hot tea dispensing across daily shifts and visitor lounges. Pair smoothly with our tea premix, lemon tea premix, and badam premix options for a versatile refreshment station.",
-    pairingNote: "Pairs with Tea Premix Powder, Lemon Tea Premix, and Badam Premix.",
+      "Designed for establishments seeking quick, consistent hot tea dispensing across daily shifts and visitor lounges. Pair smoothly with our masala, cardamom, and lemon tea premix options for a versatile refreshment station.",
+    pairingNote:
+      "Pairs with Brooke Bond Red Label, Atlantis Kadak Chai, Amazon Vending Solutions, and Beverich Tea Mix Powders.",
     suitableFor: [
       "Corporate office pantries",
       "Educational campuses",
@@ -358,15 +605,17 @@ export const VENDING_SOLUTIONS: readonly VendingSolutionItem[] = [
       "Waiting lounges and reception bays",
     ],
     image: "/images/photos/vending-tea-machine.jpg",
-    imageAlt: "Commercial beverage dispensing station in a sunlit modern pantry",
+    imageAlt:
+      "Representative Indian commercial countertop stainless-steel tea premix vending machine with multi-selection buttons in an Indian office pantry",
   },
   {
     id: "coffee-vending-machines",
     name: "Coffee Vending Machines",
     eyebrow: "02 — Commercial Coffee Dispensing",
     description:
-      "A practical solution for businesses looking to offer dependable hot coffee with minimal counter clutter. Suitable for self-service workplace pantries as well as guest hospitality areas.",
-    pairingNote: "Pairs with Coffee Premix Powder, Coffee Beans, and Beverage Products.",
+      "A practical solution for businesses looking to offer dependable hot and cold premix coffee with minimal counter clutter. Suitable for self-service workplace pantries as well as guest hospitality areas.",
+    pairingNote:
+      "Pairs with BRU, Atlantis Kadak Coffee, Amazon Vending Solutions, and Nescafé Premix Coffee Powders.",
     suitableFor: [
       "Corporate offices and studios",
       "Hotels and guest lounges",
@@ -374,15 +623,17 @@ export const VENDING_SOLUTIONS: readonly VendingSolutionItem[] = [
       "Commercial offices and clinics",
     ],
     image: "/images/photos/vending-coffee-machine.jpg",
-    imageAlt: "Commercial coffee vending machine pouring freshly brewed coffee",
+    imageAlt:
+      "Representative Indian commercial 4-selection coffee and tea premix vending machine with slotted stainless drip tray and paper cup dispenser",
   },
   {
     id: "filter-coffee-machines",
     name: "Filter Coffee Machines",
     eyebrow: "03 — Traditional Filter Coffee Brewing",
     description:
-      "Crafted for hospitality venues and workplaces that value traditional South Indian filter coffee character. Designed to complement our filter coffee powder for consistent, aromatic decoction-based service.",
-    pairingNote: "Pairs directly with HRUTHEESH ENTERPRISES Filter Coffee Powder.",
+      "Crafted for hospitality venues and workplaces that value fresh-milk and traditional South Indian filter coffee character. Designed to complement our filter coffee range for consistent, aromatic service.",
+    pairingNote:
+      "Pairs with Bru Green Label Filter Coffee, Sree Krishna Filter Coffee, and commercial fresh-milk machines.",
     suitableFor: [
       "Restaurants and cafés",
       "Hotels and breakfast counters",
@@ -390,7 +641,8 @@ export const VENDING_SOLUTIONS: readonly VendingSolutionItem[] = [
       "Hospitality and dining setups",
     ],
     image: "/images/photos/vending-filter-coffee-machine-clean.jpg",
-    imageAlt: "Stainless steel commercial filter coffee machine with brass tumblers",
+    imageAlt:
+      "Representative Indian commercial stainless-steel South Indian filter coffee decoction and milk boiler machine with twin taps, traditional stainless filter, and brass davara tumblers",
   },
 ] as const;
 
@@ -400,27 +652,28 @@ export const INDUSTRIES: readonly IndustrySector[] = [
     name: "Corporate Offices",
     tagline: "Workplace pantries, boardrooms, and daily refreshment counters",
     description:
-      "Our vending machines, coffee and tea premixes, tea bags, filter coffee powder, and commercial hygiene supplies can support organized, hassle-free refreshment and cleanliness across daily office operations.",
+      "Our premix coffee machines, Atlantis water dispensers, coffee and tea premix powders, Lipton and Tetley tea bags, pantry accompaniments, and commercial hygiene refills support organized, hassle-free refreshment and cleanliness across daily office operations.",
     relevantCategories: [
-      { label: "Vending Machines", categoryId: "vending-machines" },
-      { label: "Premix Products", categoryId: "premix-products" },
-      { label: "Tea Products", categoryId: "tea-products" },
-      { label: "Cleaning & Hygiene", categoryId: "cleaning-hygiene" },
+      { label: "Premix Coffee Machine", categoryId: "premix-coffee-machine" },
+      { label: "Water Dispensers", categoryId: "water-dispensers" },
+      { label: "Premix Coffee Powder", categoryId: "premix-coffee-powder" },
+      { label: "Clean & Hygiene", categoryId: "clean-and-hygiene-products" },
     ],
     image: "/images/photos/industry-corporate-office.jpg",
-    imageAlt: "Modern corporate office pantry and coffee bar",
+    imageAlt:
+      "Representative Indian corporate office pantry with floor-standing commercial tea and coffee premix vending machine and stainless steel hot and normal water dispenser",
   },
   {
     id: "hotels",
     name: "Hotels",
     tagline: "Breakfast lounges, guest rooms, and back-of-house housekeeping",
     description:
-      "From filter coffee machines, coffee beans, and Assam tea powder for breakfast service to tea bags for guest rooms and housekeeping supplies for facility care, our categories align with daily hotel operations.",
+      "From commercial filter coffee machines, filter coffee powders, and hotel-blend tea for breakfast service to tea bags and sugar sachets for guest rooms and Domex, Lifebuoy, and Vim bulk refills for housekeeping, our categories align with daily hotel operations.",
     relevantCategories: [
-      { label: "Filter Coffee Machines", categoryId: "filter-coffee-machines" },
-      { label: "Coffee Products", categoryId: "coffee-products" },
-      { label: "Tea Products", categoryId: "tea-products" },
-      { label: "Cleaning & Hygiene", categoryId: "cleaning-hygiene" },
+      { label: "Filter Coffee Machine", categoryId: "filter-coffee-machine" },
+      { label: "Filter Coffee", categoryId: "filter-coffee" },
+      { label: "Tea Bags", categoryId: "tea-bags" },
+      { label: "Clean & Hygiene", categoryId: "clean-and-hygiene-products" },
     ],
     image: "/images/photos/industry-hotels.jpg",
     imageAlt: "Boutique hotel morning lounge coffee and tea service station",
@@ -430,27 +683,28 @@ export const INDUSTRIES: readonly IndustrySector[] = [
     name: "Restaurants",
     tagline: "Authentic filter coffee service, brisk tea, and kitchen hygiene",
     description:
-      "Restaurants and cafés can combine our filter coffee powder, roasted coffee beans, Assam tea powder, filter coffee machines, and commercial cleaning supplies to support both beverage quality and clean workspaces.",
+      "Restaurants and cafés can combine our Bru Green Label and Sree Krishna filter coffee powders, hotel-blend tea, filter coffee machines, pantry sweeteners, and Vim and Domex commercial cleaning cans to support both beverage quality and clean workspaces.",
     relevantCategories: [
-      { label: "Coffee Products", categoryId: "coffee-products" },
-      { label: "Tea Products", categoryId: "tea-products" },
-      { label: "Filter Coffee Machines", categoryId: "filter-coffee-machines" },
-      { label: "Cleaning & Hygiene", categoryId: "cleaning-hygiene" },
+      { label: "Filter Coffee", categoryId: "filter-coffee" },
+      { label: "Tea Mix Powder", categoryId: "tea-mix-powder" },
+      { label: "Filter Coffee Machine", categoryId: "filter-coffee-machine" },
+      { label: "Clean & Hygiene", categoryId: "clean-and-hygiene-products" },
     ],
     image: "/images/photos/industry-restaurants.jpg",
-    imageAlt: "Contemporary restaurant beverage counter with brass filter coffee service",
+    imageAlt:
+      "Representative South Indian hotel and restaurant filter coffee counter with commercial stainless-steel filter coffee boiler urn, traditional two-chamber stainless filter, and brass davara tumblers",
   },
   {
     id: "retail-businesses",
     name: "Retail Businesses",
     tagline: "Beverage staples for shelves and hygiene essentials for stores",
     description:
-      "Retail stores and trading counters can source filter coffee powder, Assam tea powder, premixes, and popular beverage products like Boost and Horlicks alongside cleaning supplies for store upkeep.",
+      "Retail stores and trading counters can source filter coffee, tea powders, tea bags, premix packs, sugar, jaggery, and popular malted beverages like Boost and Horlicks alongside bulk cleaning refills for store upkeep.",
     relevantCategories: [
-      { label: "Coffee Products", categoryId: "coffee-products" },
-      { label: "Tea Products", categoryId: "tea-products" },
-      { label: "Beverage Products", categoryId: "beverage-products" },
-      { label: "Premix Products", categoryId: "premix-products" },
+      { label: "Filter Coffee", categoryId: "filter-coffee" },
+      { label: "Tea Mix Powder", categoryId: "tea-mix-powder" },
+      { label: "Tea Bags", categoryId: "tea-bags" },
+      { label: "Other Products", categoryId: "other-products" },
     ],
     image: "/images/photos/about-coffee-craft.jpg",
     imageAlt: "Assorted filter coffee powder, roasted beans, and Assam tea in ceramic bowls",
@@ -460,49 +714,44 @@ export const INDUSTRIES: readonly IndustrySector[] = [
     name: "Educational Institutions",
     tagline: "Faculty rooms, canteens, and campus facility upkeep",
     description:
-      "Schools, colleges, and training institutes can streamline faculty and canteen beverage counters with tea and coffee vending machines, premix powders, malted beverages, and commercial housekeeping supplies.",
+      "Schools, colleges, and training institutes can streamline faculty and canteen refreshment counters with premix beverage machines, Atlantis water dispensers, tea and coffee premixes, Boost and Horlicks, and bulk commercial hygiene supplies.",
     relevantCategories: [
-      { label: "Vending Machines", categoryId: "vending-machines" },
-      { label: "Premix Products", categoryId: "premix-products" },
-      { label: "Beverage Products", categoryId: "beverage-products" },
-      { label: "Cleaning & Hygiene", categoryId: "cleaning-hygiene" },
+      { label: "Water Dispensers", categoryId: "water-dispensers" },
+      { label: "Premix Coffee Machine", categoryId: "premix-coffee-machine" },
+      { label: "Tea Mix Powder", categoryId: "tea-mix-powder" },
+      { label: "Clean & Hygiene", categoryId: "clean-and-hygiene-products" },
     ],
     image: "/images/photos/vending-coffee-machine.jpg",
-    imageAlt: "Self-service commercial beverage dispenser in a bright institutional pantry",
+    imageAlt:
+      "Representative Indian commercial 4-option tea and coffee premix vending machine suited for college cafeterias and institutional pantries",
   },
   {
     id: "commercial-establishments",
     name: "Commercial Establishments",
     tagline: "Showrooms, clinics, reception lounges, and business facilities",
     description:
-      "Showrooms, service centers, and commercial facilities can create welcoming visitor refreshment bays and maintain spotless common areas through one consolidated beverage and hygiene supplier.",
+      "Showrooms, service centers, and commercial facilities can create welcoming visitor refreshment bays with water dispensers, vending machines, tea bags, and stirrers while maintaining clean common areas through one consolidated supplier.",
     relevantCategories: [
-      { label: "Vending Machines", categoryId: "vending-machines" },
-      { label: "Premix Products", categoryId: "premix-products" },
-      { label: "Tea Products", categoryId: "tea-products" },
-      { label: "Cleaning & Hygiene", categoryId: "cleaning-hygiene" },
+      { label: "Water Dispensers", categoryId: "water-dispensers" },
+      { label: "Premix Coffee Machine", categoryId: "premix-coffee-machine" },
+      { label: "Other Products", categoryId: "other-products" },
+      { label: "Clean & Hygiene", categoryId: "clean-and-hygiene-products" },
     ],
     image: "/images/photos/vending-tea-machine.jpg",
-    imageAlt: "Modern commercial establishment hospitality counter with warm walnut cabinetry",
+    imageAlt:
+      "Representative Indian commercial stainless-steel countertop tea premix vending machine for commercial establishments and reception pantries",
   },
 ] as const;
 
 export const ENQUIRY_PRODUCT_OPTIONS: readonly string[] = [
   "General Business Enquiry",
-  "Filter Coffee Powder",
-  "Coffee Beans",
-  "Assam Tea Powder",
+  "Water Dispensers",
+  "Filter Coffee Machine",
+  "Premix Coffee Machine",
+  "Filter Coffee",
+  "Premix Coffee Powder",
+  "Tea Mix Powder",
   "Tea Bags",
-  "Coffee Premix Powder",
-  "Tea Premix Powder",
-  "Badam Premix",
-  "Lemon Tea Premix",
-  "Boost",
-  "Horlicks",
-  "Tea Vending Machines",
-  "Coffee Vending Machines",
-  "Filter Coffee Machines",
-  "Commercial Cleaning Supplies",
-  "Commercial Hygiene Supplies",
-  "Housekeeping Supplies",
+  "Other Products (Sugar, Jaggery, Stirrers, Horlicks & Boost)",
+  "Clean and Hygiene Products",
 ] as const;

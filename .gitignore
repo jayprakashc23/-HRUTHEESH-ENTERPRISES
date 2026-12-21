@@ -29,11 +29,27 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files
+.env
+.env.local
 .env*
 !.env.example
 
-# vercel
+# credentials and keys
+*.key
+*.p12
+*.pfx
+*.jks
+*.secret
+*credentials*.json
+*service-account*.json
+
+# local editor and OS files
+Thumbs.db
+*.code-workspace
+
+# vercel / netlify
 .vercel
+.netlify
 
 # typescript
 *.tsbuildinfo

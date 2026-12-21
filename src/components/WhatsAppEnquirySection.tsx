@@ -12,26 +12,26 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 const QUICK_TOPICS = [
   { label: "General Enquiry", value: "" },
+  { label: "Water Dispensers", value: "Atlantis Water Dispensers" },
   {
-    label: "Filter Coffee Powder & Beans",
-    value: "Filter Coffee Powder & Coffee Beans",
-  },
-  { label: "Assam Tea & Tea Bags", value: "Assam Tea Powder & Tea Bags" },
-  {
-    label: "Premix & Malted Beverages",
-    value: "Coffee, Tea, Badam & Lemon Tea Premixes",
+    label: "Filter Coffee & Machines",
+    value: "Filter Coffee & Filter Coffee Machines",
   },
   {
-    label: "Tea & Coffee Vending Machines",
-    value: "Commercial Tea & Coffee Vending Machines",
+    label: "Tea Mix Powder & Tea Bags",
+    value: "Tea Mix Powder & Tea Bags",
   },
   {
-    label: "Filter Coffee Machines",
-    value: "Commercial Filter Coffee Machines",
+    label: "Premix Coffee & Vending Machines",
+    value: "Premix Coffee Powder & Premix Coffee Machines",
   },
   {
-    label: "Cleaning & Hygiene Supplies",
-    value: "Commercial Cleaning & Hygiene Supplies",
+    label: "Pantry Essentials (Sugar, Boost, Horlicks)",
+    value: "Pantry Essentials (Sugar, Jaggery, Stirrers, Horlicks & Boost)",
+  },
+  {
+    label: "Clean & Hygiene Products",
+    value: "Clean and Hygiene Products (Domex, Lifebuoy & Vim 5L)",
   },
 ] as const;
 

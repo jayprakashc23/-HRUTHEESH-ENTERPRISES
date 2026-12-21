@@ -19,19 +19,31 @@ export const metadata: Metadata = {
 
 const CONSUMABLE_PAIRINGS = [
   {
-    title: "Tea & Flavoured Premixes",
-    items: ["Tea Premix Powder", "Lemon Tea Premix", "Badam Premix"],
-    href: "/products?category=premix-products",
+    title: "Tea Mix Powders",
+    items: [
+      "Brooke Bond Red Label Masala Tea Premix",
+      "Atlantis Kadak Chai Cardamom Premix",
+      "Amazon & Beverich Lemon Tea Premixes",
+    ],
+    href: "/products?category=tea-mix-powder",
   },
   {
-    title: "Coffee & Roasted Beans",
-    items: ["Filter Coffee Powder", "Coffee Beans", "Coffee Premix Powder"],
-    href: "/products?category=coffee-products",
+    title: "Filter Coffee & Premix Coffee",
+    items: [
+      "Bru Green Label Filter Coffee",
+      "Sree Krishna Filter Coffee (80/20)",
+      "BRU, Atlantis, Amazon & Nescafé Premixes",
+    ],
+    href: "/products?category=premix-coffee-powder",
   },
   {
-    title: "Traditional Tea & Malted Beverages",
-    items: ["Assam Tea Powder", "Tea Bags", "Boost and Horlicks"],
-    href: "/products?category=tea-products",
+    title: "Tea Bags & Pantry Accompaniments",
+    items: [
+      "Lipton Green Tea & Tetley Tea Bags",
+      "Trust Sugar Sachets & Wooden Stirrers",
+      "Parry's Sugar, Jaggery, Horlicks & Boost",
+    ],
+    href: "/products?category=tea-bags",
   },
 ] as const;
 

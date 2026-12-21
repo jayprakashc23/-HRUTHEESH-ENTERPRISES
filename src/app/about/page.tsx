@@ -252,7 +252,7 @@ export default function AboutPage() {
               <SectionHeading
                 eyebrow="What We Supply"
                 title="Our Core Product Categories"
-                description="Explore the seven product lines we manufacture and trade for everyday commercial and hospitality operations."
+                description="Explore the nine product categories we manufacture and trade for everyday commercial, pantry, and hospitality operations."
               />
               <Link
                 href="/products"

@@ -7,7 +7,7 @@ import { EnquiryCtaBanner } from "@/components/EnquiryCtaBanner";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Explore HRUTHEESH ENTERPRISES' complete product catalogue: filter coffee powder, coffee beans, Assam tea powder, tea bags, premixes, Boost and Horlicks, vending machines, filter coffee machines, and commercial hygiene supplies.",
+    "Explore HRUTHEESH ENTERPRISES' complete 9-category product catalogue: Water Dispensers, Other Products, Tea Bags, Filter Coffee Machines, Tea Mix Powder, Filter Coffee, Premix Coffee Powder, Premix Coffee Machines, and Clean and Hygiene Products.",
 };
 
 export default function ProductsPage() {
@@ -15,8 +15,8 @@ export default function ProductsPage() {
     <>
       <PageHero
         eyebrow="Product Catalogue"
-        title="Coffee, Tea, Premixes, Machines & Commercial Supplies"
-        description="Browse our organized range of beverage powders, premix blends, commercial vending and filter coffee machines, and workplace hygiene supplies. Enquire directly for current availability and commercial supply options."
+        title="Coffee, Tea, Dispensers, Machines & Hygiene Supplies"
+        description="Browse our nine product categories featuring Atlantis water dispensers, pantry essentials, tea bags, filter coffee machines, tea and coffee premix powders, filter coffee, premix vending machines, and commercial hygiene products."
         breadcrumbLabel="Products"
       />
 
