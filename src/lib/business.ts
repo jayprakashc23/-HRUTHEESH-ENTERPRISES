@@ -18,18 +18,24 @@ export const BUSINESS = {
     { display: "8147878258", tel: "+918147878258" },
   ] as readonly PhoneContact[],
   address: {
-    full: "#29, Gokul Nagar, Doddakalasandra, Kanakapura Main Road, Bengaluru, Karnataka – 560062, India.",
-    line1: "#29, Gokul Nagar, Doddakalasandra",
-    line2: "Kanakapura Main Road",
-    cityStatePin: "Bengaluru, Karnataka – 560062, India",
+    full: "VHQ4+PJ9, Vallabha Nagar, Bikasipura, Bengaluru, Karnataka 560062, India",
+    line1: "VHQ4+PJ9, Vallabha Nagar",
+    line2: "Bikasipura",
+    cityStatePin: "Bengaluru, Karnataka 560062, India",
     city: "Bengaluru",
     state: "Karnataka",
   },
   maps: {
+    coordinates: {
+      lat: 12.889322,
+      lng: 77.556699,
+    },
     embedUrl:
-      "https://maps.google.com/maps?q=29,+Gokul+Nagar,+Doddakalasandra,+Kanakapura+Main+Road,+Bengaluru,+Karnataka+560062,+India&t=&z=15&ie=UTF8&iwloc=&output=embed",
+      "https://www.google.com/maps?q=12.889322,77.556699&hl=en&z=16&output=embed",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=12.889322,77.556699",
     externalUrl:
-      "https://www.google.com/maps/search/?api=1&query=29+Gokul+Nagar+Doddakalasandra+Kanakapura+Main+Road+Bengaluru+Karnataka+560062+India",
+      "https://www.google.com/maps/search/?api=1&query=12.889322,77.556699",
   },
   logoPath: "/images/logo.png",
   /**

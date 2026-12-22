@@ -185,7 +185,7 @@ export default function ContactPage() {
       </section>
 
       {/* Google Maps Location Section */}
-      <section className="bg-white py-20 sm:py-24">
+      <section id="location-map" className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
@@ -197,15 +197,16 @@ export default function ContactPage() {
                   </span>
                 </div>
                 <h2 className="font-serif text-3xl font-semibold text-espresso sm:text-4xl">
-                  Find Us on Kanakapura Main Road, Bengaluru
+                  Find Us in Vallabha Nagar, Bikasipura, Bengaluru
                 </h2>
                 <p className="mt-2.5 text-sm text-charcoal/80 sm:text-base">
-                  {BUSINESS.address.full}
+                  Visit our Bengaluru office or open turn-by-turn directions in
+                  Google Maps.
                 </p>
               </div>
 
               <a
-                href={BUSINESS.maps.externalUrl}
+                href={BUSINESS.maps.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-espresso/20 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-espresso transition-all duration-200 hover:-translate-y-0.5 hover:border-coffee hover:bg-espresso hover:text-white active:translate-y-0 active:scale-[0.98]"
@@ -226,10 +227,25 @@ export default function ContactPage() {
                 src={BUSINESS.maps.embedUrl}
                 width="100%"
                 height="440"
+                allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="block w-full border-0"
+                className="block h-[320px] w-full border-0 sm:h-[400px] lg:h-[460px]"
               />
+              <div className="flex flex-col items-start justify-between gap-3 border-t border-espresso/10 bg-cream px-5 py-4 sm:flex-row sm:items-center sm:px-7">
+                <div className="flex items-start gap-3">
+                  <MapPin
+                    className="mt-0.5 h-4 w-4 shrink-0 text-coffee"
+                    aria-hidden="true"
+                  />
+                  <address className="not-italic text-sm font-medium leading-relaxed text-espresso">
+                    {BUSINESS.address.full}
+                  </address>
+                </div>
+                <span className="shrink-0 font-mono text-xs font-medium tracking-wide text-coffee">
+                  {BUSINESS.maps.coordinates.lat}, {BUSINESS.maps.coordinates.lng}
+                </span>
+              </div>
             </div>
           </Reveal>
         </div>
