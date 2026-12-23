@@ -252,7 +252,7 @@ export default function AboutPage() {
               <SectionHeading
                 eyebrow="What We Supply"
                 title="Our Core Product Categories"
-                description="Explore the nine product categories we manufacture and trade for everyday commercial, pantry, and hospitality operations."
+                description="Explore the eleven product categories we manufacture and trade for everyday commercial, pantry, and hospitality operations."
               />
               <Link
                 href="/products"
@@ -276,7 +276,7 @@ export default function AboutPage() {
                 >
                   <div>
                     <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-coffee">
-                      0{idx + 1}
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
                     <h3 className="mt-2 font-serif text-xl font-semibold text-espresso">
                       {category.label}

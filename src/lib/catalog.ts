@@ -2,7 +2,9 @@ export type ProductCategoryId =
   | "premix-coffee-machine"
   | "filter-coffee-machine"
   | "premix-coffee-powder"
+  | "instant-coffee"
   | "filter-coffee"
+  | "coffee-beans"
   | "tea-mix-powder"
   | "tea-bags"
   | "water-dispensers"
@@ -73,7 +75,7 @@ export const PRODUCT_CATEGORIES: readonly ProductCategoryMeta[] = [
     label: "Filter Coffee Machine",
     shortLabel: "Filter Coffee Machine",
     description:
-      "Commercial fresh-milk and bean-to-cup coffee machines from Unilever and TATA MyBistro for workplaces, hotels, and cafés.",
+      "Commercial fresh-milk, bean-to-cup, and traditional stainless steel filter coffee machines from Unilever, TATA MyBistro, Gemini, and Pradeep.",
   },
   {
     id: "premix-coffee-powder",
@@ -83,11 +85,25 @@ export const PRODUCT_CATEGORIES: readonly ProductCategoryMeta[] = [
       "Instant vending coffee premix powders from BRU, Atlantis, Amazon Vending Solutions, and Nescafé for consistent workplace dispensing.",
   },
   {
+    id: "instant-coffee",
+    label: "Instant Coffee",
+    shortLabel: "Instant Coffee",
+    description:
+      "Commercial instant coffee blends from Vidya Insta, Koffi Clan, and BRU for quick, aromatic daily coffee service.",
+  },
+  {
     id: "filter-coffee",
     label: "Filter Coffee",
     shortLabel: "Filter Coffee",
     description:
       "Authentic South Indian filter coffee powders including Bru Green Label and Sree Krishna medium roast coffee-chicory blends.",
+  },
+  {
+    id: "coffee-beans",
+    label: "Coffee Beans",
+    shortLabel: "Coffee Beans",
+    description:
+      "Roasted whole coffee beans from Sree Krishna, Tata Coffee Grand, and BRU supplied for cafés, offices, hospitality counters, and bean-to-cup machines.",
   },
   {
     id: "tea-mix-powder",
@@ -127,17 +143,17 @@ export const PRODUCT_CATEGORIES: readonly ProductCategoryMeta[] = [
 ] as const;
 
 export const PRODUCTS: readonly ProductItem[] = [
-  // 1. Premix Coffee Machine
+  // 01. Premix Coffee Machine
   {
     id: "atlantis-classic-premix-vending-machine",
-    name: "Atlantis Classic 4-Option Hot Beverage Premix Vending Machine",
+    name: "Atlantis Classic 2, 3 & 4-Option",
     categoryId: "premix-coffee-machine",
     categoryLabel: "Premix Coffee Machine",
     description:
-      "Commercial 4-option Atlantis Classic hot beverage premix vending machine for quick, consistent dispensing of instant coffee, tea, and flavoured premixes in offices and institutions.",
+      "Commercial Atlantis Classic 2, 3 & 4-Option hot beverage premix vending machine for quick, consistent dispensing of instant coffee, tea, and flavoured premixes in offices and institutions.",
     image: "/images/products/premix-machine-atlantis-classic-angle.jpeg",
     imageAlt:
-      "Atlantis Classic 4-option commercial hot beverage premix vending machine in three-quarter view",
+      "Atlantis Classic 2, 3 & 4-Option commercial hot beverage premix vending machine in three-quarter view",
   },
   {
     id: "atlantis-cool-vend-cold-beverage-machine",
@@ -151,17 +167,18 @@ export const PRODUCTS: readonly ProductItem[] = [
       "Atlantis Cool Vend cold beverage premix vending machine for cold coffee, lemon iced tea, and masala nimbu pani",
   },
 
-  // 2. Filter Coffee Machine
+  // 02. Filter Coffee Machine
   {
     id: "unilever-fresh-milk-coffee-machine",
     name: "Unilever Fresh-Milk Commercial Coffee Machine",
     categoryId: "filter-coffee-machine",
     categoryLabel: "Filter Coffee Machine",
     description:
-      "Commercial fresh-milk and bean-to-cup countertop coffee machine with top hopper and dual dispensing wands, suited for offices, hospitality counters, and commercial pantries.",
-    image: "/images/products/filter-coffee-machine-bean-to-cup-live.jpeg",
+      "Commercial fresh-milk and bean-to-cup countertop coffee machine with top hopper, dual dispensing wands, and side milk container, suited for offices, hospitality counters, and commercial pantries.",
+    image:
+      "/images/products/filter-coffee-machine/unilever-fresh-milk-coffee-machine.jpeg",
     imageAlt:
-      "Unilever commercial fresh-milk bean-to-cup coffee machine installed on a pantry counter with top bean hopper and dual wands",
+      "Unilever Fresh-Milk commercial bean-to-cup coffee machine with BRU emblem, top bean hopper, dual wands, and external milk container",
   },
   {
     id: "tata-mybistro-black-touchscreen-machine",
@@ -184,8 +201,44 @@ export const PRODUCTS: readonly ProductItem[] = [
     imageAlt:
       "TATA MyBistro silver and black commercial bean-to-cup coffee machine with top bean hopper and dual steam wands",
   },
+  {
+    id: "gemini-traditional-filter-coffee-maker",
+    name: "Gemini Traditional Filter Coffee Maker",
+    categoryId: "filter-coffee-machine",
+    categoryLabel: "Filter Coffee Machine",
+    description:
+      "Commercial stainless steel Gemini Traditional Filter Coffee Maker featuring a stacked filter design, side handles, and front dispensing tap for South Indian filter coffee service in hotels, eateries, and offices.",
+    image:
+      "/images/products/filter-coffee-machine/gemini-traditional-filter-coffee-maker.jpeg",
+    imageAlt:
+      "Gemini Traditional Filter Coffee Maker vertical stainless steel commercial unit with front dispensing tap",
+  },
+  {
+    id: "pradeep-stainless-steel-coffee-maker",
+    name: "Pradeep Stainless Steel Coffee Maker",
+    categoryId: "filter-coffee-machine",
+    categoryLabel: "Filter Coffee Machine",
+    description:
+      "Commercial Pradeep stainless steel coffee maker equipped with dual front dispensing taps, a side level indicator, side carrying handles, and a control dial for hospitality and institutional counters.",
+    image:
+      "/images/products/filter-coffee-machine/pradeep-stainless-steel-coffee-maker.jpeg",
+    imageAlt:
+      "Pradeep Stainless Steel Coffee Maker commercial urn with dual dispensing taps and water level gauge",
+  },
+  {
+    id: "gemini-fresh-filter-coffee-tea-maker",
+    name: "Gemini Fresh Filter Coffee & Tea Maker",
+    categoryId: "filter-coffee-machine",
+    categoryLabel: "Filter Coffee Machine",
+    description:
+      "Twin-vessel stainless steel Gemini Fresh Filter Coffee & Tea Maker designed for continuous fresh filter coffee and tea service across restaurants, hotels, cafeterias, and commercial pantries.",
+    image:
+      "/images/products/filter-coffee-machine/gemini-fresh-filter-coffee-tea-maker.jpeg",
+    imageAlt:
+      "Gemini Fresh Filter Coffee & Tea Maker twin-vessel commercial stainless steel countertop machine",
+  },
 
-  // 3. Premix Coffee Powder
+  // 03. Premix Coffee Powder
   {
     id: "bru-hot-coffee-premix",
     name: "BRU Hot Coffee Premix",
@@ -240,7 +293,44 @@ export const PRODUCTS: readonly ProductItem[] = [
       "Nescafé Signature Blend Coffee Premix 1 kg commercial vending pack",
   },
 
-  // 4. Filter Coffee
+  // 04. Instant Coffee
+  {
+    id: "vidya-insta-instant-coffee",
+    name: "Vidya Insta Instant Coffee",
+    categoryId: "instant-coffee",
+    categoryLabel: "Instant Coffee",
+    description:
+      "Vidya Insta Instant Coffee blended with 53% coffee and 47% chicory, offering a rich, smooth cup for everyday office pantries, hospitality counters, and commercial kitchens.",
+    image:
+      "/images/products/instant-coffee/vidya-insta-instant-coffee.jpeg",
+    imageAlt:
+      "Vidya Insta Instant Coffee pouch with 53 percent coffee and 47 percent chicory blend",
+  },
+  {
+    id: "koffi-clan-instant-coffee-double-strong",
+    name: "Koffi Clan Instant Coffee – Double Strong",
+    categoryId: "instant-coffee",
+    categoryLabel: "Instant Coffee",
+    description:
+      "Koffi Clan Original Coffee Instant Coffee – Double Strong, formulated for a bold, full-bodied instant coffee brew across workplaces, cafeterias, and commercial supply.",
+    image:
+      "/images/products/instant-coffee/koffi-clan-instant-coffee.jpeg",
+    imageAlt:
+      "Koffi Clan Original Coffee Instant Coffee Double Strong commercial pouch",
+  },
+  {
+    id: "bru-instant-coffee",
+    name: "BRU Instant Coffee",
+    categoryId: "instant-coffee",
+    categoryLabel: "Instant Coffee",
+    description:
+      "BRU Instant flavoured instant coffee-chicory mix with rich aroma, supplied for daily coffee preparation across corporate pantries, hospitality lounges, and retail.",
+    image: "/images/products/instant-coffee/bru-instant-coffee.jpeg",
+    imageAlt:
+      "BRU Instant flavoured instant coffee-chicory mix green pack",
+  },
+
+  // 05. Filter Coffee
   {
     id: "bru-green-label-filter-coffee",
     name: "Bru Green Label Filter Coffee",
@@ -263,7 +353,44 @@ export const PRODUCTS: readonly ProductItem[] = [
       "Sree Krishna Coffee Powder Medium Roast Blend 80 percent Coffee and 20 percent Chicory 200g pack",
   },
 
-  // 5. Tea Mix Powder
+  // 06. Coffee Beans
+  {
+    id: "sree-krishna-coffee-beans",
+    name: "Sree Krishna Coffee Beans",
+    categoryId: "coffee-beans",
+    categoryLabel: "Coffee Beans",
+    description:
+      "Sree Krishna 100% Arabica coffee beans sourced from the hills of Chikmagalur in a 1 kg pack, offering rich aroma and smooth taste for cafés, hospitality counters, and commercial brewing.",
+    image: "/images/products/coffee-beans/sree-krishna-coffee-beans.jpeg",
+    imageAlt:
+      "Sree Krishna Coffee Beans 100 percent Arabica beans sourced from the hills of Chikmagalur 1 kg pack",
+  },
+  {
+    id: "tata-coffee-grand-roasted-coffee-beans",
+    name: "Tata Coffee Grand Roasted Coffee Beans",
+    categoryId: "coffee-beans",
+    categoryLabel: "Coffee Beans",
+    description:
+      "Tata Coffee Grand Roasted Whole Bean Coffee, specially crafted as a café blend for bean-to-cup machines, cafés, hotels, restaurants, and corporate coffee bars.",
+    image:
+      "/images/products/coffee-beans/tata-coffee-grand-roasted-beans.jpeg",
+    imageAlt:
+      "Tata Coffee Grand Roasted Coffee Beans whole bean coffee blend for cafes pack",
+  },
+  {
+    id: "bru-freshly-brewed-coffee-beans",
+    name: "BRU Freshly Brewed Coffee Beans (1 kg)",
+    categoryId: "coffee-beans",
+    categoryLabel: "Coffee Beans",
+    description:
+      "BRU Freshly Brewed roasted coffee beans in a 1 kg commercial pack for catering, institutions, commercial establishments, and authorised vending machines.",
+    image:
+      "/images/products/coffee-beans/bru-freshly-brewed-coffee-beans.jpeg",
+    imageAlt:
+      "BRU Freshly Brewed Coffee Beans 1 kg commercial roasted coffee beans pack",
+  },
+
+  // 07. Tea Mix Powder
   {
     id: "brooke-bond-red-label-masala-tea-premix",
     name: "Brooke Bond Red Label Masala Tea Premix",
@@ -337,7 +464,7 @@ export const PRODUCTS: readonly ProductItem[] = [
     imageAlt: "Brooke Bond Taj Mahal Tea fresh brew pack",
   },
 
-  // 6. Tea Bags
+  // 08. Tea Bags
   {
     id: "lipton-honey-lemon-green-tea-bags",
     name: "Lipton Honey Lemon Green Tea (100 Tea Bags)",
@@ -379,7 +506,7 @@ export const PRODUCTS: readonly ProductItem[] = [
     imageAlt: "Tetley Ginger Zing flavoured tea box containing 50 tea bags",
   },
 
-  // 7. Water Dispensers
+  // 09. Water Dispensers
   {
     id: "atlantis-prime-water-dispenser",
     name: "Atlantis Prime Hot, Normal & Cold Water Dispenser",
@@ -425,7 +552,7 @@ export const PRODUCTS: readonly ProductItem[] = [
       "Atlantis Blaque black floor-standing hot, normal, and cold water dispenser with three push-button dispensers",
   },
 
-  // 8. Clean and Hygiene Products
+  // 10. Clean and Hygiene Products
   {
     id: "domex-professional-toilet-cleaner-5l",
     name: "Domex Professional Disinfectant Toilet Bowl Cleaner (5L)",
@@ -460,7 +587,7 @@ export const PRODUCTS: readonly ProductItem[] = [
       "Vim Professional No Fragrance Hand Dishwashing Liquid 5L bulk can by Unilever Pro",
   },
 
-  // 9. Other Products
+  // 11. Other Products
   {
     id: "wooden-coffee-stirrers",
     name: "Wooden Coffee Stirrers (Bulk Pack)",
@@ -534,11 +661,11 @@ export const HOME_PRODUCT_CATEGORIES: readonly HomeCategoryCard[] = [
     id: "machines",
     title: "Premix & Filter Coffee Machines",
     description:
-      "Commercial Atlantis hot and cold premix vending machines alongside Unilever and TATA MyBistro filter coffee machines.",
+      "Commercial Atlantis hot and cold premix vending machines alongside Unilever, TATA MyBistro, Gemini, and Pradeep filter coffee machines.",
     items: [
       "Premix Coffee Machine",
       "Filter Coffee Machine",
-      "Atlantis & TATA MyBistro",
+      "Atlantis, Unilever, TATA, Gemini & Pradeep",
     ],
     image: "/images/photos/vending-coffee-machine.jpg",
     imageAlt:
@@ -547,13 +674,14 @@ export const HOME_PRODUCT_CATEGORIES: readonly HomeCategoryCard[] = [
   },
   {
     id: "coffee",
-    title: "Premix Coffee Powder & Filter Coffee",
+    title: "Premix, Instant, Filter Coffee & Beans",
     description:
-      "Instant coffee premixes for commercial dispensing alongside authentic South Indian filter coffee powders.",
+      "Commercial coffee premixes, instant coffee blends, authentic South Indian filter coffee powders, and roasted whole coffee beans.",
     items: [
-      "BRU, Atlantis & Nescafé Premixes",
-      "Bru Green Label Filter Coffee",
-      "Sree Krishna Filter Coffee",
+      "Premix Coffee Powder",
+      "Instant Coffee",
+      "Filter Coffee",
+      "Coffee Beans",
     ],
     image: "/images/photos/product-filter-coffee-powder.jpg",
     imageAlt: "Filter coffee powder and roasted coffee beans",
@@ -749,7 +877,9 @@ export const ENQUIRY_PRODUCT_OPTIONS: readonly string[] = [
   "Premix Coffee Machine",
   "Filter Coffee Machine",
   "Premix Coffee Powder",
+  "Instant Coffee",
   "Filter Coffee",
+  "Coffee Beans",
   "Tea Mix Powder",
   "Tea Bags",
   "Water Dispensers",
